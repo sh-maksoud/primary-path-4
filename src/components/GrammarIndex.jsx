@@ -41,14 +41,25 @@ export default function GrammarIndex() {
             <button className="btn" onClick={() => topRef.current?.scrollIntoView({ behavior: 'smooth' })}>
               ↑ All rules · كل القواعد
             </button>
-            <div className="g-nav-arrows">
-              <button className="btn" disabled={sel === 0} onClick={() => goTo(sel - 1)}>
-                ← Previous
-              </button>
-              <button className="btn" disabled={sel === all.length - 1} onClick={() => goTo(sel + 1)}>
-                Next →
-              </button>
-            </div>
+          </div>
+          {/* the rules of the same unit as tabs: Grammar 1 on the right, Grammar 2 on the left */}
+          <div className="subtabs" dir="rtl" role="tablist">
+            {all.map((x, k) =>
+              x.u.id === all[sel].u.id ? (
+                <button
+                  key={k}
+                  role="tab"
+                  aria-selected={sel === k}
+                  className={`subtab ${sel === k ? 'on' : ''}`}
+                  style={{ '--c': x.u.color }}
+                  onClick={() => goTo(k)}
+                >
+                  <span className="st-n">Unit {x.u.id} · Grammar {x.i + 1}</span>
+                  <span className="st-t" dir="ltr">{x.g.title}</span>
+                  <span className="st-s ar keep">{x.g.titleAr}</span>
+                </button>
+              ) : null
+            )}
           </div>
           <GrammarBlock
             key={sel}

@@ -276,7 +276,7 @@ export default function App() {
                   <i className="switch" />
                 </label>
                 <label className="switch-row">
-                  <span className="ar keep">🌙 الوضع الليلي (سبورة)</span>
+                  <span className="ar keep">🌙 الوضع الليلي</span>
                   <input type="checkbox" checked={dark} onChange={() => setDark((x) => !x)} />
                   <i className="switch" />
                 </label>

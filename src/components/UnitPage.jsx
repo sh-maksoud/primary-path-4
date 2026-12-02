@@ -8,6 +8,7 @@ import PracticeTab from './PracticeTab.jsx'
 import Quiz from './Quiz.jsx'
 import ExamTab from './ExamTab.jsx'
 import BookTab from './BookTab.jsx'
+import SubTabs from './SubTabs.jsx'
 import { BOOK_UNITS, useBook } from '../books.js'
 
 const BOOKS = {
@@ -25,7 +26,7 @@ const TABS = [
   { id: 'grammar', en: 'Grammar', ar: 'القواعد', icon: '🧩', g: 'learn' },
   { id: 'phonics', en: 'Word Study', ar: 'النطق والإملاء', icon: '🗣️', g: 'learn' },
   { id: 'writing', en: 'Writing', ar: 'الكتابة', icon: '✍️', g: 'learn' },
-  { id: 'practice', en: 'Workbook', ar: 'تدريبات بالحل', icon: '📝', g: 'practice' },
+  { id: 'practice', en: 'Extra Practice', ar: 'تدريبات إضافية بالحل', icon: '📝', g: 'practice' },
   { id: 'exam', en: 'Exam Practice', ar: 'نماذج امتحانات', icon: '📋', g: 'practice' },
   { id: 'quiz', en: 'Quiz', ar: 'اختبر نفسك', icon: '🏆', g: 'practice' },
 ]
@@ -52,7 +53,13 @@ export default function UnitPage({ unit, tab: tabProp, focus }) {
       body = <ReadingTab unit={unit} />
       break
     case 'grammar':
-      body = unit.grammar.map((g, i) => <GrammarBlock key={i} g={g} n={i + 1} />)
+      body = (
+        <SubTabs
+          id={`g-${unit.id}`}
+          items={unit.grammar.map((g, i) => ({ label: `Grammar ${i + 1}`, title: g.title, sub: g.titleAr }))}
+          render={(i) => <GrammarBlock g={unit.grammar[i]} n={i + 1} />}
+        />
+      )
       break
     case 'phonics':
       body = <WordStudyTab unit={unit} />

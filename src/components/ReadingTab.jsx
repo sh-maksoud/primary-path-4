@@ -1,10 +1,38 @@
 import Speak from './Speak.jsx'
 import Reveal from './Reveal.jsx'
+import SubTabs from './SubTabs.jsx'
 
 export default function ReadingTab({ unit }) {
   return (
     <div>
-      {unit.readings.map((r, i) => (
+    <SubTabs
+      id={`r-${unit.id}`}
+      items={unit.readings.map((r, i) => ({ label: `Reading ${i + 1}`, title: r.title, sub: r.kind === 'Fiction' ? 'قصة (Fiction)' : 'نص معلوماتي (Nonfiction)' }))}
+      render={(i) => <OneReading r={unit.readings[i]} />}
+    />
+      {unit.oracy && (
+        <section className="card">
+          <h2>🗣️ Oracy · مهارة التحدث: {unit.oracy.skill}</h2>
+          <p className="ar">{unit.oracy.ar}</p>
+          <div className="phrases">
+            {unit.oracy.phrases.map((p, i) => (
+              <div key={i} className="phrase">
+                <span>{p.en}</span>
+                <Speak text={p.en} small />
+                <span className="ar">{p.ar}</span>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+    </div>
+  )
+}
+
+function OneReading({ r }) {
+  return (
+    <div>
+      {[r].map((r, i) => (
         <section key={i} className="card">
           <div className="reading-head">
             <span className={`badge ${r.kind === 'Fiction' ? 'fic' : 'nonfic'}`}>{r.kind}</span>
@@ -56,21 +84,6 @@ export default function ReadingTab({ unit }) {
         </section>
       ))}
 
-      {unit.oracy && (
-        <section className="card">
-          <h2>🗣️ Oracy · مهارة التحدث: {unit.oracy.skill}</h2>
-          <p className="ar">{unit.oracy.ar}</p>
-          <div className="phrases">
-            {unit.oracy.phrases.map((p, i) => (
-              <div key={i} className="phrase">
-                <span>{p.en}</span>
-                <Speak text={p.en} small />
-                <span className="ar">{p.ar}</span>
-              </div>
-            ))}
-          </div>
-        </section>
-      )}
     </div>
   )
 }

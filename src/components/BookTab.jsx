@@ -146,7 +146,7 @@ export default function BookTab({ book, unit, sections, title, titleAr, focus })
       <label className="ub-field grow lesson-pick">
         <span className="ub-lbl ar keep">الدرس</span>
         <select className="section-select" value={one} onChange={(e) => pickOne(e.target.value)} aria-label="Choose a lesson">
-          <option value="">{kind === 'all' ? `اختار درس (${inKind.length})` : `كل الدروس هنا (${inKind.length})`}</option>
+          <option value="">{kind === 'all' ? 'اختار درس' : 'كل دروس النوع ده'}</option>
           {inKind.map(({ l, i }) => (
             <option key={i} value={String(i)}>
               {i + 1}. {l.title.replace(/^(Grammar|Vocabulary|Reading|Writing|Spelling Patterns)\s*[–-]\s*/i, '')}
