@@ -1,0 +1,391 @@
+export default {
+  id: 2,
+  emoji: "🚀",
+  color: "#3a4fd9",
+  title: "What can space exploration teach us?",
+  titleAr: "ماذا يمكن أن يعلّمنا استكشاف الفضاء؟",
+  intro: "نتعرف على الفضاء والكواكب ورواد الفضاء، ونتعلم الضمائر الانعكاسية (myself…) والمقارنة (-er / more / less … than).",
+
+  vocab: [
+    {
+      group: "Key Words 1",
+      words: [
+        ["space probe", "مسبار فضائي", "a spacecraft with no people that is sent to explore space", "The space probe sent photos of Mars.", "n"],
+        ["space station", "محطة فضائية", "a large spacecraft where astronauts live and work for a long time", "Astronauts live on the space station for months.", "n"],
+        ["gravity", "الجاذبية", "the force that pulls things down toward the ground", "Gravity keeps our feet on the ground.", "n"],
+        ["scientific experiment", "تجربة علمية", "a test that scientists do to find out something", "They did a scientific experiment with plants in space.", "n"],
+        ["GPS", "نظام تحديد المواقع", "a system that uses satellites to tell you where you are", "My dad uses GPS to find the way.", "n"],
+        ["observe", "يراقب / يرصد", "to watch something carefully", "We observe the stars at night.", "v"],
+        ["constellation", "كوكبة (مجموعة نجوم)", "a group of stars that makes a shape in the sky", "Orion is a famous constellation.", "n"],
+        ["Milky Way", "مجرة درب التبانة", "the galaxy that our solar system is in", "Our sun is one star in the Milky Way.", "n"],
+      ],
+    },
+    {
+      group: "Key Words 2",
+      words: [
+        ["solar system", "المجموعة الشمسية", "the sun and the planets that move around it", "There are eight planets in our solar system.", "n"],
+        ["planet", "كوكب", "a very large round object that moves around a star", "Earth is the planet we live on.", "n"],
+        ["spacecraft", "مركبة فضائية", "a vehicle that travels in space", "The spacecraft traveled to the moon.", "n"],
+        ["launch", "يُطلق (صاروخ)", "to send a rocket or spacecraft into the sky", "They will launch the rocket tomorrow.", "v"],
+        ["satellite", "قمر صناعي", "an object that moves around a planet and sends information", "Satellites help us watch TV and use GPS.", "n"],
+        ["astronaut", "رائد فضاء", "a person who travels into space", "The astronaut floated inside the station.", "n"],
+        ["surface", "سطح", "the outside or top part of something", "The surface of the moon is gray and dusty.", "n"],
+      ],
+    },
+    {
+      group: "Key Words 3",
+      note: "كلمات من نص القراءة",
+      words: [
+        ["land", "يهبط", "to come down to the ground after flying", "The spacecraft landed on Mars.", "v"],
+        ["atmosphere", "الغلاف الجوي", "the air around a planet", "Earth's atmosphere protects us from the sun.", "n"],
+        ["on board", "على متن", "on or in a ship, plane or spacecraft", "There are six astronauts on board.", "phrase"],
+        ["orbit", "يدور حول / مدار", "to move around a planet or star in a circle", "The moon orbits the Earth.", "v/n"],
+      ],
+    },
+    {
+      group: "Key Words 4",
+      note: "كلمات من القصة",
+      words: [
+        ["disappointed", "خائب الأمل", "sad because something was not as good as you hoped", "I was disappointed when the trip was cancelled.", "adj"],
+        ["float", "يطفو", "to stay on water or in the air without falling", "In space, astronauts float.", "v"],
+        ["translate", "يترجم", "to change words into another language", "Can you translate this into Arabic?", "v"],
+        ["ring", "حلقة", "a circle of something around a planet", "Saturn has beautiful rings.", "n"],
+        ["universe", "الكون", "everything that exists, including all stars and planets", "The universe is very, very big.", "n"],
+        ["asteroid", "كويكب", "a large rock that moves around the sun", "An asteroid flew past the Earth.", "n"],
+        ["seatbelt", "حزام الأمان", "a belt that keeps you safe in your seat", "Put on your seatbelt!", "n"],
+        ["poison", "سُم", "something that can kill you or make you very ill", "Some plants contain poison.", "n"],
+        ["space", "الفضاء", "the area outside the Earth's atmosphere", "Astronauts travel into space.", "n"],
+        ["galaxy", "مجرة", "a very large group of stars", "There are billions of galaxies.", "n"],
+      ],
+    },
+  ],
+
+  tips: [
+    "رتّب الأحجام من الأكبر للأصغر: universe (الكون) > galaxy (مجرة) > solar system (مجموعة شمسية) > planet (كوكب).",
+    "satellite (قمر صناعي) يدور حول كوكب، أما space probe (مسبار) فيسافر بعيدًا لاكتشاف الكواكب الأخرى.",
+    "astro = نجم: astronaut (رائد فضاء = بحّار النجوم)، asteroid (كويكب).",
+    "launch = إطلاق الصاروخ للأعلى، land = هبوط للأسفل. عكس بعض!",
+  ],
+
+  readings: [
+    {
+      kind: "Nonfiction",
+      title: "Exploring Space",
+      strategy: "Identifying the Main Idea and Details",
+      strategyAr: "الفكرة الرئيسية = أهم فكرة في النص أو الفقرة (غالبًا في أول جملة). التفاصيل = المعلومات التي تشرح الفكرة الرئيسية وتدعمها.",
+      summary: "This text tells us why people explore space and what we learn from it. Scientists launch rockets, space probes and satellites to observe planets, stars and the Milky Way. Astronauts live on board the space station and do scientific experiments to learn how gravity and space change the human body and plants. Space exploration also gives us useful things on Earth, like GPS, weather satellites and better technology.",
+      summaryAr: "يخبرنا النص لماذا يستكشف الإنسان الفضاء وماذا نتعلم منه. يطلق العلماء الصواريخ والمسابير والأقمار الصناعية لرصد الكواكب والنجوم ودرب التبانة. ويعيش رواد الفضاء على متن المحطة الفضائية ويُجرون تجارب علمية ليعرفوا كيف تؤثر الجاذبية والفضاء على جسم الإنسان والنباتات. كما أعطانا استكشاف الفضاء أشياء مفيدة على الأرض مثل GPS وأقمار الطقس وتكنولوجيا أفضل.",
+      points: [
+        ["Main idea: space exploration teaches us a lot.", "الفكرة الرئيسية: استكشاف الفضاء يعلمنا الكثير."],
+        ["Detail: probes and satellites observe planets.", "تفصيلة: المسابير والأقمار الصناعية ترصد الكواكب."],
+        ["Detail: astronauts do experiments on the space station.", "تفصيلة: رواد الفضاء يُجرون تجارب على المحطة."],
+        ["Detail: GPS comes from satellite technology.", "تفصيلة: الـ GPS يأتي من تكنولوجيا الأقمار الصناعية."],
+      ],
+      questions: [
+        ["What is the main idea of the text?", "Space exploration helps us learn about space and gives us useful things on Earth.", ""],
+        ["Where do astronauts live in space?", "On the space station.", ""],
+        ["Why do astronauts float in space?", "Because there is very little gravity.", "بسبب ضعف الجاذبية."],
+        ["Give one thing we use on Earth because of space exploration.", "GPS (or weather satellites).", ""],
+        ["What does a space probe do?", "It travels into space without people to explore and send information.", ""],
+      ],
+    },
+    {
+      kind: "Fiction",
+      title: "Biking Around Space",
+      strategy: "Predicting from Pictures",
+      strategyAr: "التنبؤ من الصور: قبل القراءة انظر للصور والعنوان واسأل «ماذا سيحدث؟». بعد القراءة تأكد هل كان توقعك صحيحًا أم لا.",
+      summary: "This is an imaginative adventure story. The characters travel through space – past planets with rings, asteroids and whole galaxies – almost like riding a bike around the universe. They have to wear seatbelts, they float without gravity and they meet surprises and problems on the way. At one point a character feels disappointed, but the journey teaches them how big and amazing the universe is.",
+      summaryAr: "قصة مغامرة خيالية: تسافر الشخصيات عبر الفضاء مرورًا بكواكب لها حلقات وكويكبات ومجرات وكأنها تركب دراجة حول الكون. يلبسون أحزمة الأمان ويطفون بلا جاذبية ويقابلون مفاجآت ومشاكل في الطريق. وفي لحظة تشعر إحدى الشخصيات بخيبة الأمل، لكن الرحلة تعلّمهم كم الكون كبير ومدهش.",
+      points: [
+        ["Look at the pictures first and guess what will happen.", "انظر للصور أولًا وخمّن ماذا سيحدث."],
+        ["Setting: outer space.", "المكان: الفضاء الخارجي."],
+        ["Check your predictions while you read.", "تحقق من توقعاتك أثناء القراءة."],
+      ],
+      questions: [
+        ["What is the setting of the story?", "Outer space.", ""],
+        ["Why do the characters float?", "Because there is no gravity in space.", ""],
+        ["What is the strategy “predicting”?", "Guessing what will happen next using the title and pictures, then checking.", "تخمين ما سيحدث باستخدام العنوان والصور ثم التحقق."],
+      ],
+    },
+  ],
+
+  oracy: {
+    skill: "Recognizing and respecting the feelings of others",
+    ar: "احترام مشاعر الآخرين: لاحظ مشاعر زميلك وأظهر له أنك تفهمه.",
+    phrases: [
+      ["How do you feel about …?", "ما شعورك تجاه …؟"],
+      ["I understand how you feel.", "أفهم شعورك."],
+      ["Don't worry.", "لا تقلق."],
+      ["That must be hard.", "لا بد أن هذا صعب."],
+    ],
+  },
+
+  grammar: [
+    {
+      title: "Reflexive Pronouns",
+      titleAr: "الضمائر الانعكاسية (myself – yourself …)",
+      intro: [
+        "نستخدم الضمير الانعكاسي عندما يكون الفاعل والمفعول به نفس الشخص، أي أن الفعل «يرجع» على الفاعل نفسه.",
+        "مثال: I hurt myself = أنا جرحت نفسي (الفاعل I والمفعول myself نفس الشخص).",
+      ],
+      uses: [
+        ["عندما يقع الفعل على الفاعل نفسه.", "Cassini destroyed itself by crashing into Saturn."],
+        ["للتأكيد بمعنى «بنفسه / بنفسها».", "I made this cake myself."],
+        ["by + الضمير الانعكاسي = وحده / بدون مساعدة.", "She went to school by herself."],
+      ],
+      forms: [
+        {
+          caption: "The pronouns · الضمائر",
+          head: ["Subject", "Reflexive", "المعنى"],
+          rows: [
+            ["I", "myself", "نفسي"],
+            ["you (one person)", "yourself", "نفسك"],
+            ["he", "himself", "نفسه"],
+            ["she", "herself", "نفسها"],
+            ["it", "itself", "نفسه (لغير العاقل)"],
+            ["we", "ourselves", "أنفسنا"],
+            ["you (more than one)", "yourselves", "أنفسكم"],
+            ["they", "themselves", "أنفسهم"],
+          ],
+        },
+      ],
+      examples: [
+        ["Cassini destroyed *itself* by crashing into Saturn.", "دمّر المسبار كاسيني نفسه بالاصطدام بزحل."],
+        ["The astronaut taught *himself* Russian.", "علّم رائد الفضاء نفسه اللغة الروسية."],
+        ["Be careful! You'll hurt *yourself*.", "احترس! ستؤذي نفسك."],
+        ["We enjoyed *ourselves* at the space museum.", "استمتعنا بوقتنا في متحف الفضاء."],
+        ["The girls made the robot *themselves*.", "صنعت البنات الروبوت بأنفسهن."],
+        ["My little brother can dress *by himself*.", "أخي الصغير يستطيع أن يلبس وحده."],
+      ],
+      notes: [
+        "المفرد ينتهي بـ self، والجمع ينتهي بـ selves (ourselves – yourselves – themselves).",
+        "لا يوجد hisself ولا theirselves — الصحيح himself و themselves.",
+        "enjoy yourself = استمتع بوقتك (تعبير مشهور).",
+        "بعض الأفعال لا تأخذ ضميرًا انعكاسيًا في الإنجليزي: ✗ I washed myself my hands ← ✓ I washed my hands. ✗ I feel myself happy ← ✓ I feel happy.",
+      ],
+      tricks: [
+        "تريك: my / your / our + self(ves) ← (ملكية)، و him / it / them + self(ves) ← (مفعول). ماعدا herself تصلح للاثنين.",
+        "تريك الجمع: f تتحول إلى ves مثل leaf → leaves، كذلك self → selves.",
+        "by + myself = alone (وحدي): I live by myself = I live alone.",
+      ],
+      mistakes: [
+        ["He hurt hisself.", "He hurt himself.", "لا توجد كلمة hisself."],
+        ["They enjoyed theirselves.", "They enjoyed themselves.", "الصحيح themselves."],
+        ["We made it ourself.", "We made it ourselves.", "we جمع ← selves."],
+      ],
+      check: [
+        ["She looked at ______ in the mirror.", "herself"],
+        ["The children cleaned the room ______.", "themselves"],
+        ["Did you make this robot ______, Tom?", "yourself"],
+      ],
+    },
+    {
+      title: "Comparatives with -er, more, less, and than",
+      titleAr: "المقارنة بين شيئين",
+      intro: [
+        "نستخدم صيغة المقارنة لنقارن بين شيئين أو شخصين، وبعدها كلمة than (من / عن).",
+        "الصفات القصيرة (مقطع واحد) نضيف لها er-، والصفات الطويلة (مقطعين أو أكثر) نضع قبلها more أو less.",
+      ],
+      uses: [
+        ["صفة قصيرة + er + than.", "Uranus is colder than Earth."],
+        ["more + صفة طويلة + than.", "Jupiter is more interesting than Mars."],
+        ["less + صفة + than (أقل).", "Mars is less hot than Venus."],
+      ],
+      forms: [
+        {
+          caption: "Spelling rules · قواعد الكتابة",
+          head: ["Rule", "Adjective", "Comparative"],
+          rows: [
+            ["one syllable + er", "cold / fast / small", "colder / faster / smaller"],
+            ["ends in e + r", "large / nice", "larger / nicer"],
+            ["consonant-vowel-consonant: double", "big / hot / thin", "bigger / hotter / thinner"],
+            ["ends in y → ier", "heavy / easy / happy", "heavier / easier / happier"],
+            ["long adjectives: more / less", "beautiful / dangerous", "more beautiful / less dangerous"],
+          ],
+        },
+        {
+          caption: "Irregular · الشاذة (احفظها!)",
+          head: ["Adjective", "Comparative", "المعنى"],
+          rows: [
+            ["good", "better", "أفضل"],
+            ["bad", "worse", "أسوأ"],
+            ["far", "farther / further", "أبعد"],
+            ["many / much", "more", "أكثر"],
+            ["little", "less", "أقل"],
+          ],
+        },
+      ],
+      examples: [
+        ["Uranus is *colder than* Earth.", "أورانوس أبرد من الأرض."],
+        ["Jupiter is *bigger than* Saturn.", "المشتري أكبر من زحل."],
+        ["A spacecraft is *faster than* a plane.", "المركبة الفضائية أسرع من الطائرة."],
+        ["Space travel is *more dangerous than* flying.", "السفر للفضاء أخطر من الطيران."],
+        ["The moon is *less bright than* the sun.", "القمر أقل لمعانًا من الشمس."],
+        ["My drawing is *better than* yours.", "رسمي أفضل من رسمك."],
+      ],
+      notes: [
+        "لا نجمع بين more و er أبدًا: ✗ more colder ← ✓ colder.",
+        "لتقوية المقارنة نستخدم much / a lot: Jupiter is much bigger than Earth.",
+        "بعض الصفات المكونة من مقطعين وتنتهي بـ y تأخذ ier: busy → busier.",
+      ],
+      tricks: [
+        "تريك «قصيرة = er، طويلة = more»: لو الصفة لها نغمة واحدة (big) ← bigger. لو لها نغمات كثيرة (beau-ti-ful) ← more beautiful.",
+        "مضاعفة الحرف: لو الكلمة (ساكن+متحرك+ساكن) مثل b-i-g ← bigger، h-o-t ← hotter.",
+        "تريك good/bad: Good → Better، Bad → Worse — احفظها كأغنية: «Good better, bad worse!».",
+        "less = عكس more. Mars is less hot = Mars is colder.",
+      ],
+      mistakes: [
+        ["Mars is more small than Earth.", "Mars is smaller than Earth.", "small قصيرة ← er."],
+        ["Jupiter is more bigger than Earth.", "Jupiter is bigger than Earth.", "لا نجمع more مع er."],
+        ["Venus is hoter than Earth.", "Venus is hotter than Earth.", "نضاعف t."],
+        ["This book is gooder than that one.", "This book is better than that one.", "good شاذة ← better."],
+        ["She is taller then me.", "She is taller than me.", "than (للمقارنة) وليست then (ثم)."],
+      ],
+      check: [
+        ["The sun is ______ (hot) than the moon.", "hotter"],
+        ["Science is ______ (interesting) than TV.", "more interesting"],
+        ["My cold is ______ (bad) today than yesterday.", "worse"],
+      ],
+    },
+  ],
+
+  wordStudy: {
+    title: "Vowel digraphs: ee, ea → long e /iː/",
+    explain: [
+      "الحرفان ee و ea غالبًا يُنطقان مثل صوت /إي/ الطويل كما في كلمة see.",
+      "انتبه: ea لها أكثر من نطق (head /e/، great /eɪ/)، لكن أغلب الكلمات تُنطق /إي/.",
+    ],
+    groups: [
+      { pattern: "ee", words: [["see", "يرى"], ["tree", "شجرة"], ["sleep", "ينام"], ["green", "أخضر"], ["feet", "أقدام"], ["between", "بين"]] },
+      { pattern: "ea", words: [["sea", "بحر"], ["read", "يقرأ"], ["eat", "يأكل"], ["teacher", "معلم"], ["dream", "حلم"], ["clean", "نظيف"]] },
+      { pattern: "ea = /e/ (exceptions)", note: "استثناءات", words: [["head", "رأس"], ["bread", "خبز"], ["weather", "طقس"]] },
+    ],
+    tricks: [
+      "ee دائمًا تقريبًا /إي/: see – tree – green – sleep.",
+      "ea في الغالب /إي/، لكن احفظ الاستثناءات بجملة: «Put bread on your head in bad weather».",
+      "كلمات بنفس النطق ومعنى مختلف: see (يرى) / sea (بحر)، meet (يقابل) / meat (لحم).",
+    ],
+    twister: "Three green trees need clean, sweet sea water.",
+  },
+
+  writing: {
+    focus: "Definite and indefinite articles (a / an / the)",
+    explain: [
+      "a / an = أداة نكرة (أي واحد / مرة أولى نذكره). a قبل صوت ساكن (a planet)، و an قبل صوت متحرك (an astronaut).",
+      "the = أداة معرفة: نستخدمها مع شيء ذُكر من قبل، أو شيء واحد فقط في العالم (the sun – the moon – the Earth)، أو شيء معروف للمتكلم والسامع.",
+      "لا نستخدم a/an مع الجمع أو غير المعدود: ✗ a water.",
+    ],
+    examples: [
+      ["I saw a rocket. The rocket was white.", "رأيت صاروخًا. الصاروخ كان أبيض. (أول مرة a، ثاني مرة the)"],
+      ["She is an astronaut.", "هي رائدة فضاء. (an قبل صوت متحرك)"],
+      ["The moon orbits the Earth.", "القمر يدور حول الأرض. (شيء واحد فقط)"],
+      ["It takes an hour.", "تستغرق ساعة. (h لا تُنطق فنستخدم an)"],
+      ["He is a university student.", "هو طالب جامعي. (u تُنطق /يو/ فنستخدم a)"],
+    ],
+    practice: [
+      ["I want to be ___ astronaut.", "an"],
+      ["___ sun is a star.", "The"],
+      ["We watched ___ film about ___ space station. ___ film was great.", "a – a – The"],
+      ["There is ___ asteroid near Mars.", "an"],
+      ["It is ___ useful machine.", "a (useful starts with a /y/ sound)"],
+    ],
+    task: "A Journal Entry",
+    steps: [
+      "اكتب التاريخ في الأعلى (Monday, May 5th).",
+      "ابدأ بـ Dear Journal, أو Today …",
+      "اكتب ما حدث بالترتيب (First – Then – After that – Finally) في الماضي البسيط.",
+      "عبّر عن مشاعرك (I felt excited / disappointed …).",
+      "اختم بجملة عما تتمنى أو تخطط له.",
+    ],
+    useful: [
+      ["Today I …", "اليوم أنا …"],
+      ["First, … Then, … Finally, …", "أولًا … ثم … أخيرًا …"],
+      ["I felt … because …", "شعرت بـ … لأن …"],
+      ["I can't wait to …", "لا أطيق الانتظار لـ …"],
+    ],
+    model: "Monday, June 3rd\nDear Journal,\nToday was the most exciting day of my life! I woke up on board the space station. First, I floated to the window and observed the Earth. It looked like a blue ball. Then, I did a scientific experiment with plants. After that, I ate my lunch from a bag – food floats here because there is very little gravity! Finally, I saw the sun rise sixteen times in one day. I felt a little homesick, but I was very proud. I can't wait to tell my family about it!",
+    modelAr: "يوميات رائد فضاء: استيقظ على متن المحطة، رصد الأرض، أجرى تجربة على النباتات، أكل غداءه من كيس لأن الطعام يطفو، ورأى شروق الشمس 16 مرة. شعر بالحنين لكنه كان فخورًا.",
+  },
+
+  practice: [
+    {
+      title: "Complete with the correct word.",
+      titleAr: "أكمل بالكلمة المناسبة.",
+      box: ["gravity", "astronaut", "orbit", "launch", "satellite", "constellation", "surface", "disappointed"],
+      items: [
+        ["______ pulls things down to the ground.", "Gravity"],
+        ["An ______ is a person who travels into space.", "astronaut"],
+        ["The Earth and other planets ______ the sun.", "orbit"],
+        ["They will ______ the rocket at 9 o'clock.", "launch"],
+        ["A ______ helps GPS work.", "satellite"],
+        ["A group of stars that makes a shape is a ______.", "constellation"],
+        ["The ______ of Mars is red and rocky.", "surface"],
+        ["I was ______ because it rained and we couldn't see the stars.", "disappointed"],
+      ],
+    },
+    {
+      title: "Reflexive pronouns: complete.",
+      titleAr: "أكمل بالضمير الانعكاسي المناسب.",
+      items: [
+        ["I taught ______ to swim.", "myself"],
+        ["The cat is washing ______.", "itself"],
+        ["We built the model rocket ______.", "ourselves"],
+        ["He cut ______ with a knife.", "himself"],
+        ["Help ______ to some cake, children!", "yourselves"],
+        ["The astronauts prepared ______ for the trip.", "themselves"],
+      ],
+    },
+    {
+      title: "Comparatives: write the correct form.",
+      titleAr: "اكتب صيغة المقارنة الصحيحة.",
+      items: [
+        ["Jupiter is ______ (big) than Mars.", "bigger"],
+        ["Venus is ______ (hot) than Earth.", "hotter"],
+        ["A plane is ______ (fast) than a car.", "faster"],
+        ["This planet is ______ (beautiful) than that one.", "more beautiful"],
+        ["My test was ______ (good) than yours.", "better"],
+        ["Space is ______ (dangerous) than the Earth.", "more dangerous"],
+        ["Mercury is ______ (heavy) than the moon.", "heavier"],
+      ],
+    },
+    {
+      title: "Compare. Write sentences.",
+      titleAr: "قارن واكتب جملًا (إجابات نموذجية).",
+      items: [
+        ["the sun / hot / the moon", "The sun is hotter than the moon."],
+        ["a rocket / fast / a bike", "A rocket is faster than a bike."],
+        ["math / easy / science", "Math is easier than science. (or: Science is easier than math.)"],
+        ["space travel / exciting / reading", "Space travel is more exciting than reading."],
+      ],
+    },
+    {
+      title: "a, an or the?",
+      titleAr: "أكمل بـ a أو an أو the.",
+      items: [
+        ["I saw ___ owl in the tree.", "an"],
+        ["___ moon is very bright tonight.", "The"],
+        ["She has ___ new telescope.", "a"],
+        ["We visited ___ space museum. ___ museum was huge.", "a – The"],
+      ],
+    },
+  ],
+
+  quiz: [
+    ["A person who travels into space is an ______.", ["astronaut", "asteroid", "orbit", "planet"], 0, ""],
+    ["The force that keeps us on the ground is ______.", ["galaxy", "gravity", "surface", "poison"], 1, ""],
+    ["Our galaxy is called the ______.", ["solar system", "Milky Way", "space station", "satellite"], 1, ""],
+    ["To send a rocket into the sky = to ______ it.", ["land", "launch", "float", "translate"], 1, ""],
+    ["A large rock that moves around the sun is an ______.", ["asteroid", "astronaut", "atmosphere", "orbit"], 0, ""],
+    ["He hurt ______ when he fell.", ["himself", "hisself", "herself", "itself"], 0, "he ← himself."],
+    ["We did it all by ______.", ["ourself", "ourselves", "themselves", "myself"], 1, "we ← ourselves."],
+    ["The robot can switch ______ off.", ["itself", "himself", "themselves", "yourself"], 0, "it ← itself."],
+    ["Uranus is ______ than Earth.", ["cold", "colder", "more cold", "coldest"], 1, ""],
+    ["Jupiter is ______ than Mars.", ["more big", "biger", "bigger", "big"], 2, "نضاعف g."],
+    ["This book is ______ than that one.", ["more interesting", "interestinger", "most interesting", "interesting"], 0, "صفة طويلة ← more."],
+    ["My handwriting is ______ than my brother's.", ["gooder", "better", "more good", "best"], 1, "good ← better."],
+    ["I am an ______.", ["teacher", "engineer", "doctor", "pilot"], 1, "an قبل صوت متحرك (engineer)."],
+    ["___ sun is a star.", ["A", "An", "The", "—"], 2, "شيء واحد فقط ← the."],
+    ["Which word has the long e sound?", ["head", "bread", "dream", "great"], 2, "dream ← /iː/."],
+    ["The air around a planet is its ______.", ["atmosphere", "surface", "orbit", "ring"], 0, ""],
+  ],
+}

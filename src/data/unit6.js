@@ -1,0 +1,392 @@
+export default {
+  id: 6,
+  emoji: "🍎",
+  color: "#2e9e3f",
+  title: "Where does food come from?",
+  titleAr: "من أين يأتي الطعام؟",
+  intro: "نتعرف على المزارع والأطعمة المصنعة والمستوردة وكيف نقلل إهدار الطعام، ونتعلم الضمائر غير المحددة (someone, nothing…) وأسئلة التذييل (isn't it?).",
+
+  vocab: [
+    {
+      group: "Key Words 1",
+      words: [
+        ["livestock", "الماشية", "farm animals like cows, sheep and goats", "The farmer keeps livestock on his farm.", "n"],
+        ["orchard", "بستان (أشجار فاكهة)", "a place where fruit trees grow", "We picked apples in the orchard.", "n"],
+        ["greenhouse", "صوبة زراعية", "a glass building where plants grow in warm conditions", "Tomatoes grow in the greenhouse in winter.", "n"],
+        ["sugarcane", "قصب السكر", "a tall plant that sugar comes from", "Sugarcane grows in Upper Egypt.", "n"],
+        ["plantation", "مزرعة كبيرة", "a large farm where one crop is grown, like tea or coffee", "They work on a banana plantation.", "n"],
+        ["dairy product", "منتج ألبان", "food made from milk, like cheese and yogurt", "Cheese is a dairy product.", "n"],
+        ["processed food", "أطعمة مُصنّعة", "food changed in a factory, with things added to it", "Chips and sausages are processed food.", "n"],
+        ["saturated fat", "دهون مشبعة", "a kind of fat that is not good for your heart if you eat too much", "Butter has a lot of saturated fat.", "n"],
+      ],
+    },
+    {
+      group: "Key Words 2",
+      words: [
+        ["import", "يستورد", "to bring things into your country from another country", "Egypt imports wheat from other countries.", "v"],
+        ["package", "عبوة / يغلّف", "a box or bag that food is sold in", "Read the package before you buy.", "n/v"],
+        ["food label", "ملصق الطعام (البيانات الغذائية)", "information on a package about what is in the food", "The food label says it has a lot of sugar.", "n"],
+        ["throw away", "يرمي (في القمامة)", "to put something in the trash", "Don't throw away good food!", "phrasal v"],
+        ["spoil", "يفسد / يتلف", "to become bad and not good to eat", "Milk spoils if you leave it in the sun.", "v"],
+        ["fresh", "طازج", "recently picked or made; not old", "I love fresh bread.", "adj"],
+        ["leftovers", "بقايا الطعام", "food that is not eaten at a meal", "We had the leftovers for lunch the next day.", "n"],
+      ],
+    },
+    {
+      group: "Key Words 3",
+      note: "كلمات من نص القراءة",
+      words: [
+        ["go bad", "يفسد", "to become old and not safe to eat", "Bananas go bad quickly.", "phrase"],
+        ["local", "محلي", "from the area near you", "We buy local vegetables from the market.", "adj"],
+        ["fill", "يملأ", "to make something full", "Fill the bottle with water.", "v"],
+        ["store", "يخزّن", "to keep something to use later", "Store the meat in the fridge.", "v"],
+      ],
+    },
+    {
+      group: "Key Words 4",
+      note: "كلمات من القصة",
+      words: [
+        ["flyswatter", "مضرب ذباب", "a tool for hitting and killing flies", "Grandpa took the flyswatter and chased the fly.", "n"],
+        ["produce (n)", "منتجات زراعية (خضار وفاكهة)", "fruit and vegetables that farmers grow — stress on PRO-duce", "The market sells fresh produce.", "n"],
+        ["produce (v)", "يُنتج", "to make or grow something — stress on pro-DUCE", "Egypt produces a lot of oranges.", "v"],
+        ["bite", "يعض / عضة", "to cut something with your teeth", "Does that spider bite?", "v/n"],
+        ["inject", "يحقن", "to push liquid into the body with something sharp", "Snakes inject poison with their fangs.", "v"],
+        ["pest", "آفة / حشرة ضارة", "an insect or animal that damages crops or food", "Rats are pests in the kitchen.", "n"],
+        ["quarantine", "حَجْر صحي", "keeping an animal or person away from others to stop disease", "The dog stayed in quarantine for ten days.", "n"],
+        ["fang", "ناب", "a long sharp tooth of a snake or spider", "The snake showed its fangs.", "n"],
+        ["harmless", "غير مؤذٍ", "not dangerous", "Don't worry, this spider is harmless.", "adj"],
+        ["cockroach", "صرصور", "a brown insect that lives in dirty places", "There's a cockroach in the kitchen!", "n"],
+      ],
+    },
+  ],
+
+  tips: [
+    "produce اسم بنبرة على أولها (PRO-duce = خضار وفاكهة)، وفعل بنبرة على آخرها (pro-DUCE = يُنتج).",
+    "harmless: less = بدون ← بدون ضرر. وعكسها harmful = مؤذٍ.",
+    "go bad = spoil = يفسد. وعكسهما stay fresh.",
+    "import (يستورد ⬅ للداخل in) عكس export (يصدّر ➡ للخارج ex).",
+    "orchard (فاكهة) – greenhouse (صوبة) – plantation (محصول واحد كبير) – livestock (حيوانات).",
+  ],
+
+  readings: [
+    {
+      kind: "Nonfiction",
+      title: "Food for Thought",
+      strategy: "Identifying Author's Purpose",
+      strategyAr: "هدف الكاتب: لماذا كتب الكاتب النص؟ ليُعلِمنا (inform)، أو ليُقنعنا (persuade)، أو ليُسلّينا (entertain). هذا النص يُعلِمنا ويُقنعنا بتغيير عاداتنا.",
+      summary: "This text helps us think about where our food comes from. Some food grows on local farms, in orchards and greenhouses; some comes from big plantations far away and is imported in packages. Processed food often has a lot of sugar, salt and saturated fat, so we should read food labels. The text also talks about food waste: a lot of food goes bad and people throw it away. It suggests buying fresh local food, storing food correctly and using leftovers. Everyone has to make changes to protect our health and our planet.",
+      summaryAr: "يساعدنا النص على التفكير في مصدر طعامنا. بعض الطعام يُزرع في مزارع محلية وبساتين وصوبات، وبعضه يأتي من مزارع كبيرة بعيدة ويُستورد في عبوات. الأطعمة المصنعة غالبًا بها سكر وملح ودهون مشبعة كثيرة، لذا يجب أن نقرأ ملصقات الطعام. ويتحدث النص عن إهدار الطعام: كثير من الطعام يفسد ويرميه الناس. ويقترح شراء طعام محلي طازج وتخزينه بطريقة صحيحة واستخدام البواقي. على الجميع أن يتغيروا لحماية صحتنا وكوكبنا.",
+      points: [
+        ["Food comes from farms, orchards, greenhouses and plantations.", "الطعام يأتي من المزارع والبساتين والصوبات والمزارع الكبيرة."],
+        ["Read food labels – processed food can be unhealthy.", "اقرأ ملصق الطعام — المصنّع قد يكون غير صحي."],
+        ["Don't waste food: store it well and eat leftovers.", "لا تهدر الطعام: خزّنه جيدًا وكُل البواقي."],
+        ["Author's purpose: to inform and persuade.", "هدف الكاتب: الإعلام والإقناع."],
+      ],
+      questions: [
+        ["What is the author's purpose?", "To inform us about where food comes from and to persuade us to make better food choices.", ""],
+        ["Why should we read food labels?", "To know how much sugar, salt and fat is in the food.", ""],
+        ["Give two ways to waste less food.", "Store food correctly and eat leftovers (also: buy only what you need).", ""],
+        ["Why is local food a good choice?", "It is fresh and doesn't travel far.", ""],
+      ],
+    },
+    {
+      kind: "Fiction",
+      title: "The Surprising Stowaway",
+      strategy: "Open vs. Closed Questions",
+      strategyAr: "السؤال المغلق: إجابته قصيرة (نعم/لا أو كلمة) مثل Is it a spider? السؤال المفتوح: إجابته طويلة وتحتاج تفكير، يبدأ غالبًا بـ Why / How / What do you think …?",
+      summary: "A family buys a box of imported fruit, but there is a surprise inside – a stowaway! A strange creature has traveled across the world hidden in the produce. At first everyone panics: Grandpa grabs the flyswatter and someone shouts that it might bite or inject poison with its fangs. Then they find out more: the creature is harmless to people, but it could be a pest for local plants. So it has to go into quarantine. The story shows why countries check imported food carefully.",
+      summaryAr: "تشتري أسرة صندوق فاكهة مستوردة، لكن بداخله مفاجأة — راكب خفي! كائن غريب سافر عبر العالم مختبئًا وسط الفاكهة. في البداية يرتبك الجميع: يمسك الجد مضرب الذباب ويصرخ أحدهم أنه قد يعض أو يحقن سمًّا بأنيابه. ثم يعرفون أكثر: الكائن غير مؤذٍ للناس، لكنه قد يكون آفة للنباتات المحلية، لذا يجب وضعه في الحجر الصحي. القصة توضح لماذا تفحص الدول الطعام المستورد بعناية.",
+      points: [
+        ["A stowaway = someone hiding on a ship or in a box to travel.", "Stowaway = راكب خفي مختبئ."],
+        ["The creature came in imported produce.", "الكائن جاء مع الفاكهة المستوردة."],
+        ["It was harmless to people but could be a pest.", "غير مؤذٍ للناس لكنه قد يكون آفة."],
+        ["It went into quarantine.", "وُضع في الحجر الصحي."],
+      ],
+      questions: [
+        ["Closed: Was the creature dangerous to people?", "No, it was harmless.", "سؤال مغلق — إجابة قصيرة."],
+        ["Closed: Where was the stowaway hiding?", "In the box of imported fruit.", ""],
+        ["Open: Why do you think the creature had to go into quarantine?", "Because it could be a pest and damage local plants or bring disease.", "سؤال مفتوح — إجابة فيها تفكير."],
+        ["Open: How would you feel if you found a creature in your fruit?", "Model: I would feel surprised and a little scared, but I would call an adult.", ""],
+      ],
+    },
+  ],
+
+  oracy: {
+    skill: "Giving evidence to support an argument",
+    ar: "ادعم رأيك بدليل أو مثال أو رقم.",
+    phrases: [
+      ["I think … because …", "أعتقد … لأن …"],
+      ["For example, …", "على سبيل المثال …"],
+      ["The text says that …", "النص يقول إن …"],
+      ["That's a good point, but …", "هذه نقطة جيدة، لكن …"],
+    ],
+  },
+
+  grammar: [
+    {
+      title: "Indefinite Pronouns",
+      titleAr: "الضمائر غير المحددة (someone – anything – everybody …)",
+      intro: [
+        "الضمائر غير المحددة تشير لأشخاص أو أشياء أو أماكن بدون تحديد.",
+        "تتكون من: some / any / no / every + one (body) للأشخاص، thing للأشياء، where للأماكن.",
+      ],
+      uses: [
+        ["some… في الجمل المثبتة (وفي العروض والطلبات).", "Someone is at the door."],
+        ["any… في النفي والسؤال.", "Is there anything in the fridge? / I didn't see anyone."],
+        ["no… = لا أحد / لا شيء (معناها منفي مع فعل مثبت).", "Nobody ate the leftovers."],
+        ["every… = الكل.", "Everyone has to make changes."],
+      ],
+      forms: [
+        {
+          caption: "The table · الجدول",
+          head: ["", "people أشخاص", "things أشياء", "places أماكن"],
+          rows: [
+            ["some (✓)", "someone / somebody (شخص ما)", "something (شيء ما)", "somewhere (مكان ما)"],
+            ["any (✗ ?)", "anyone / anybody (أي أحد)", "anything (أي شيء)", "anywhere (أي مكان)"],
+            ["no (✓ = negative)", "no one / nobody (لا أحد)", "nothing (لا شيء)", "nowhere (لا مكان)"],
+            ["every", "everyone / everybody (الجميع)", "everything (كل شيء)", "everywhere (كل مكان)"],
+          ],
+        },
+      ],
+      examples: [
+        ["*Everyone* has to make changes.", "على الجميع أن يتغيروا."],
+        ["There's *something* in the box!", "هناك شيء ما في الصندوق!"],
+        ["I can't find my lunch *anywhere*.", "لا أجد غدائي في أي مكان."],
+        ["*Nobody* wants to throw away food.", "لا أحد يريد رمي الطعام."],
+        ["Is there *anything* to eat?", "هل يوجد أي شيء للأكل؟"],
+        ["We looked *everywhere* for the stowaway.", "بحثنا في كل مكان عن الراكب الخفي."],
+      ],
+      notes: [
+        "هذه الضمائر مفردة، فالفعل بعدها مفرد: Everyone IS here. ✗ Everyone are here.",
+        "nothing = not anything: I have nothing = I don't have anything.",
+        "لا نجمع nobody/nothing مع not: ✗ I didn't see nobody ← ✓ I didn't see anybody / I saw nobody.",
+        "no one تُكتب كلمتين، والباقي كلمة واحدة.",
+      ],
+      tricks: [
+        "تريك «some للمثبت، any للنفي والسؤال، no = نفي جاهز».",
+        "تريك الفعل: every + one = واحد ← فعل مفرد (Everyone likes …).",
+        "one/body = شخص 👤، thing = شيء 📦، where = مكان 📍.",
+      ],
+      mistakes: [
+        ["Everybody are hungry.", "Everybody is hungry.", "الضمير مفرد."],
+        ["I didn't eat nothing.", "I didn't eat anything. / I ate nothing.", "لا نجمع نفيين."],
+        ["Is there something in the fridge? (general question)", "Is there anything in the fridge?", "السؤال العام ← any."],
+      ],
+      check: [
+        ["There is ______ at the door. Can you open it? (someone / anyone)", "someone"],
+        ["I didn't buy ______ at the market.", "anything"],
+        ["______ likes fresh bread. It's so popular!", "Everyone / Everybody"],
+      ],
+    },
+    {
+      title: "Tag Questions",
+      titleAr: "أسئلة التذييل (… isn't it? / … don't you?)",
+      intro: [
+        "سؤال التذييل هو سؤال قصير في آخر الجملة، نستخدمه لنتأكد من معلومة أو لنطلب موافقة المستمع، مثل «مش كده؟» أو «صح؟» بالعربي.",
+        "القاعدة الذهبية: لو الجملة مثبتة ← التذييل منفي. لو الجملة منفية ← التذييل مثبت.",
+        "التذييل = فعل مساعد + ضمير الفاعل.",
+      ],
+      uses: [
+        ["جملة مثبتة + تذييل منفي.", "But that's obvious, isn't it?"],
+        ["جملة منفية + تذييل مثبت.", "You don't like chili, do you?"],
+        ["لو لا يوجد فعل مساعد: نستخدم do / does / did.", "She eats fresh fruit, doesn't she?"],
+      ],
+      forms: [
+        {
+          caption: "How to make the tag · طريقة التكوين",
+          head: ["Sentence", "Tag"],
+          rows: [
+            ["It is fresh,", "isn't it?"],
+            ["They are farmers,", "aren't they?"],
+            ["You can cook,", "can't you?"],
+            ["He will come,", "won't he?"],
+            ["She has finished,", "hasn't she?"],
+            ["You like apples, (present simple)", "don't you?"],
+            ["He grows tomatoes, (present simple)", "doesn't he?"],
+            ["They imported it, (past simple)", "didn't they?"],
+            ["It isn't fresh,", "is it?"],
+            ["You didn't eat it,", "did you?"],
+          ],
+        },
+        {
+          caption: "Special cases · حالات خاصة",
+          head: ["Sentence", "Tag"],
+          rows: [
+            ["I am right,", "aren't I?"],
+            ["Let's eat,", "shall we?"],
+            ["Nobody came, (negative meaning)", "did they?"],
+            ["Everyone is here,", "aren't they?"],
+          ],
+        },
+      ],
+      examples: [
+        ["But that's obvious, *isn't it*?", "لكن هذا واضح، أليس كذلك؟"],
+        ["Bananas go bad quickly, *don't they*?", "الموز يفسد بسرعة، أليس كذلك؟"],
+        ["The spider is harmless, *isn't it*?", "العنكبوت غير مؤذٍ، صح؟"],
+        ["You didn't throw away the leftovers, *did you*?", "لم ترمِ البواقي، صح؟"],
+        ["Your dad works on a farm, *doesn't he*?", "والدك يعمل في مزرعة، أليس كذلك؟"],
+        ["We can store it in the fridge, *can't we*?", "نستطيع أن نخزنه في الثلاجة، صح؟"],
+      ],
+      notes: [
+        "في التذييل نستخدم الضمير وليس الاسم: Ali is tall, isn't he? (وليس isn't Ali).",
+        "this / that ← it، و these / those ← they.",
+        "الكلمات المنفية في المعنى (never, nobody, nothing) تجعل الجملة منفية ← تذييل مثبت: He never eats meat, does he?",
+      ],
+      tricks: [
+        "تريك «المرآة»: التذييل عكس الجملة ✓ ⟷ ✗.",
+        "ابحث عن الفعل المساعد في الجملة (is, are, can, will, has…) وانسخه في التذييل. لو مفيش ← استخدم do / does / did حسب الزمن.",
+        "تريك الضمير: الاسم في الأول يتحول لضمير في الآخر: Mom ← she، the apples ← they، my phone ← it.",
+        "I am … ← aren't I? (حالة شاذة مشهورة جدًا في الامتحانات).",
+      ],
+      mistakes: [
+        ["She likes cheese, isn't she?", "She likes cheese, doesn't she?", "مضارع بسيط بدون مساعد ← does."],
+        ["You aren't hungry, aren't you?", "You aren't hungry, are you?", "جملة منفية ← تذييل مثبت."],
+        ["Ali can swim, can't Ali?", "Ali can swim, can't he?", "نستخدم الضمير."],
+        ["They went to the market, don't they?", "They went to the market, didn't they?", "الماضي ← did."],
+      ],
+      check: [
+        ["Milk is a dairy product, ______?", "isn't it"],
+        ["They don't import apples, ______?", "do they"],
+        ["She bought fresh bread, ______?", "didn't she"],
+      ],
+    },
+  ],
+
+  wordStudy: {
+    title: "Vowel digraph: short oo /ʊ/",
+    explain: [
+      "في الوحدة 4 تعلمنا oo الطويلة /أوو/ (moon). هنا نتعلم oo القصيرة /ʊ/ كما في كلمة book — صوت أقصر وأسرع.",
+      "أغلب الكلمات التي تنتهي بـ ook تُنطق بالـ oo القصيرة.",
+    ],
+    groups: [
+      { pattern: "oo /ʊ/ short", words: [["book", "كتاب"], ["look", "ينظر"], ["cook", "يطبخ"], ["good", "جيد"], ["foot", "قدم"], ["wood", "خشب"], ["wool", "صوف"], ["stood", "وقف"]] },
+      { pattern: "oo /uː/ long", note: "للمقارنة", words: [["food", "طعام"], ["moon", "قمر"], ["cool", "رائع / بارد"], ["spoon", "ملعقة"]] },
+    ],
+    tricks: [
+      "تريك ook: كل كلمة تنتهي بـ ook تقريبًا قصيرة: book – cook – look – took – hook.",
+      "جملة للمقارنة: Look! Good food on the wood table, and a spoon under the moon.",
+    ],
+    twister: "A good cook took a look at a wool book.",
+  },
+
+  writing: {
+    focus: "Adjective order",
+    explain: [
+      "لو استخدمنا أكثر من صفة قبل الاسم، فلها ترتيب ثابت في الإنجليزي:",
+      "Opinion (رأي) ← Size (حجم) ← Age (عمر) ← Shape (شكل) ← Color (لون) ← Origin (أصل/بلد) ← Material (مادة) ← Purpose (غرض) ← الاسم.",
+      "تريك الحفظ: OSASCOMP (أوساسكومب).",
+    ],
+    examples: [
+      ["a delicious big red apple", "تفاحة حمراء كبيرة لذيذة (رأي – حجم – لون)"],
+      ["a lovely old wooden table", "طاولة خشبية قديمة جميلة (رأي – عمر – مادة)"],
+      ["fresh small green Egyptian lemons", "ليمون مصري أخضر صغير طازج"],
+      ["a big round glass bowl", "وعاء زجاجي دائري كبير (حجم – شكل – مادة)"],
+      ["a beautiful new blue cooking pot", "حلّة طبخ زرقاء جديدة جميلة (… – غرض)"],
+    ],
+    practice: [
+      ["(red / small / tasty) tomatoes", "tasty small red tomatoes"],
+      ["(plastic / blue / big) box", "a big blue plastic box"],
+      ["(Italian / delicious / hot) pizza", "a delicious hot Italian pizza"],
+      ["(old / lovely / brown) basket", "a lovely old brown basket"],
+    ],
+    task: "An Ad (Advertisement)",
+    steps: [
+      "اكتب اسم المنتج بخط كبير مع شعار قصير (slogan).",
+      "اكتب سؤالًا يجذب القارئ: Are you hungry? Do you want healthy food?",
+      "صِف المنتج بصفات جذابة بالترتيب الصحيح.",
+      "اذكر سببين أو ثلاثة لشرائه (fresh, local, no saturated fat …).",
+      "استخدم tag question: It sounds great, doesn't it?",
+      "اختم بالسعر والمكان وجملة أمر: Buy it now! / Visit us today!",
+    ],
+    useful: [
+      ["Try our …!", "جرّب … الخاص بنا!"],
+      ["It's the best … in town.", "إنه أفضل … في المدينة."],
+      ["Don't miss it!", "لا تفوّته!"],
+      ["Only … pounds!", "فقط … جنيه!"],
+    ],
+    model: "Sunny Farm Juice – Fresh from the Orchard!\nAre you thirsty? Do you want something healthy?\nTry our delicious cold orange juice! We make it from fresh, local Egyptian oranges. There is no added sugar and nothing artificial in it – just 100% fruit.\nOur juice comes in a lovely small glass bottle, so you can take it anywhere.\nEveryone in your family will love it. It sounds great, doesn't it?\nOnly 15 pounds a bottle. Visit Sunny Farm Market today!",
+    modelAr: "إعلان عن عصير برتقال طازج من برتقال مصري محلي بلا سكر مضاف، في زجاجة صغيرة جميلة، باستخدام ضمائر غير محددة وسؤال تذييل.",
+  },
+
+  practice: [
+    {
+      title: "Complete with the correct word.",
+      titleAr: "أكمل بالكلمة المناسبة.",
+      box: ["orchard", "livestock", "import", "leftovers", "spoil", "harmless", "pest", "food label"],
+      items: [
+        ["Cows and sheep are ______.", "livestock"],
+        ["There are a hundred apple trees in the ______.", "orchard"],
+        ["Check the ______ to see how much sugar is in it.", "food label"],
+        ["Many countries ______ bananas.", "import"],
+        ["Fish will ______ if you don't put it in the fridge.", "spoil"],
+        ["We ate the ______ from dinner for breakfast.", "leftovers"],
+        ["Don't be scared. The snake is ______.", "harmless"],
+        ["Locusts are a ______ that eats crops.", "pest"],
+      ],
+    },
+    {
+      title: "Indefinite pronouns: complete.",
+      titleAr: "أكمل بالضمير المناسب.",
+      items: [
+        ["I'm hungry. I want ______ to eat. (something / anything)", "something"],
+        ["Is there ______ in the kitchen? I heard a noise. (someone / anyone)", "anyone"],
+        ["I looked ______ but I couldn't find my keys. (everywhere / anywhere)", "everywhere"],
+        ["The fridge is empty. There's ______ in it. (nothing / anything)", "nothing"],
+        ["______ in my class loves pizza. (Everyone / Anyone)", "Everyone"],
+        ["I didn't see ______ at the market. (nobody / anybody)", "anybody"],
+      ],
+    },
+    {
+      title: "Add the tag questions.",
+      titleAr: "أكمل بسؤال التذييل.",
+      items: [
+        ["Cheese is a dairy product, ______?", "isn't it"],
+        ["You like vegetables, ______?", "don't you"],
+        ["Your mom grows tomatoes, ______?", "doesn't she"],
+        ["They didn't throw it away, ______?", "did they"],
+        ["We can't eat this, ______?", "can we"],
+        ["The farmers have finished, ______?", "haven't they"],
+        ["Ali will help us, ______?", "won't he"],
+        ["I'm late, ______?", "aren't I"],
+      ],
+    },
+    {
+      title: "Put the adjectives in the correct order.",
+      titleAr: "رتّب الصفات.",
+      items: [
+        ["a (wooden / old / big) box", "a big old wooden box"],
+        ["(yellow / fresh / small) lemons", "fresh small yellow lemons"],
+        ["a (delicious / French / chocolate) cake", "a delicious French chocolate cake"],
+      ],
+    },
+    {
+      title: "Open or closed question?",
+      titleAr: "سؤال مفتوح أم مغلق؟",
+      items: [
+        ["Do you like apples?", "Closed (yes/no answer)"],
+        ["Why do people waste food?", "Open (needs explanation)"],
+        ["What color is a banana?", "Closed (one-word answer)"],
+        ["How can we eat healthier food?", "Open"],
+      ],
+    },
+  ],
+
+  quiz: [
+    ["A place where fruit trees grow is an ______.", ["orchard", "greenhouse", "livestock", "pest"], 0, ""],
+    ["Cheese and yogurt are ______.", ["processed food", "dairy products", "leftovers", "pests"], 1, ""],
+    ["Food left after a meal = ______.", ["leftovers", "labels", "packages", "produce"], 0, ""],
+    ["To bring goods from another country = ______.", ["export", "import", "spoil", "store"], 1, ""],
+    ["Not dangerous = ______.", ["harmful", "harmless", "fresh", "local"], 1, ""],
+    ["Keeping an animal away from others to stop disease = ______.", ["quarantine", "plantation", "package", "fang"], 0, ""],
+    ["______ has to make changes.", ["Everyone", "Anyone", "Nothing", "Nowhere"], 0, ""],
+    ["Is there ______ in the fridge?", ["something", "anything", "nothing", "everything"], 1, "السؤال ← any."],
+    ["I didn't see ______.", ["nobody", "anybody", "somebody", "everybody"], 1, "النفي ← any."],
+    ["Everybody ______ hungry.", ["are", "is", "were", "be"], 1, "مفرد ← is."],
+    ["That's obvious, ______?", ["is it", "isn't it", "doesn't it", "wasn't it"], 1, ""],
+    ["You don't like chili, ______?", ["don't you", "do you", "are you", "aren't you"], 1, "منفي ← مثبت."],
+    ["She grows tomatoes, ______?", ["isn't she", "doesn't she", "don't she", "does she"], 1, ""],
+    ["I'm right, ______?", ["amn't I", "aren't I", "am I", "isn't I"], 1, "حالة خاصة."],
+    ["Choose the correct order:", ["a red big apple", "a big red apple", "an apple big red", "a red apple big"], 1, "الحجم قبل اللون."],
+    ["Which word has the short oo sound?", ["moon", "food", "book", "spoon"], 2, ""],
+  ],
+}
