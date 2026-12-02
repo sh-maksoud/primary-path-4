@@ -309,7 +309,7 @@ export default function App() {
       </main>
 
       <footer className="footer">
-        <p>Primary Path 4 · Study Guide — Vocabulary · Reading · Grammar · Phonics · Writing · Practice · Games</p>
+        <p>Cambridge Primary Path 4 — Vocabulary · Reading · Grammar · Phonics · Writing · Practice · Games</p>
       </footer>
 
       <nav className="bottomnav">
