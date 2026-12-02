@@ -43,7 +43,7 @@ export default function GrammarIndex() {
             </button>
           </div>
           {/* the rules of the same unit as tabs: Grammar 1 on the right, Grammar 2 on the left */}
-          <div className="subtabs" dir="rtl" role="tablist">
+          <div className="subtabs" dir="ltr" role="tablist">
             {all.map((x, k) =>
               x.u.id === all[sel].u.id ? (
                 <button

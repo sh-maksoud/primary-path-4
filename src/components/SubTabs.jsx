@@ -1,6 +1,6 @@
 import { useState } from 'react'
 
-// Two (or more) tabs side by side. The first one is on the RIGHT (Arabic reading order).
+// Two (or more) tabs side by side, left to right: the first one is on the LEFT.
 export default function SubTabs({ id, items, render }) {
   const key = 'pp4-sub-' + id
   const [cur, setCur] = useState(() => {
@@ -21,7 +21,7 @@ export default function SubTabs({ id, items, render }) {
   }
   return (
     <div>
-      <div className="subtabs" dir="rtl" role="tablist">
+      <div className="subtabs" dir="ltr" role="tablist">
         {items.map((it, i) => (
           <button
             key={i}
