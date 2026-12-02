@@ -32,7 +32,7 @@ export default function Home() {
         <div className="hero-text">
           <p className="hero-kicker">Cambridge</p>
           <HeroTitle />
-          <p className="ar hero-ar keep">ذاكر لوحدك من غير مدرس: حلول الكتب الخارجية بالشرح، كلمات بالنطق والترجمة، قواعد، ألعاب واختبارات.</p>
+          <p className="ar hero-ar keep">حلول الكتب الخارجية بالشرح، كلمات بالنطق والترجمة، قواعد، ألعاب واختبارات.</p>
         </div>
         <div className="search">
           <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="🔎 Search any word… ابحث عن كلمة" />

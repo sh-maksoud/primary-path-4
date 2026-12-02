@@ -287,7 +287,7 @@ export default function App() {
 
       {hint && tap && (
         <div className="tap-hint pop-in">
-          <span className="ar keep">💡 اضغط على أي كلمة إنجليزية في الموقع تظهر لك ترجمتها ونطقها — ذاكر لوحدك من غير مدرس!</span>
+          <span className="ar keep">💡 اضغط على أي كلمة إنجليزية في الموقع تظهر لك ترجمتها ونطقها.</span>
           <button
             className="btn sm"
             onClick={() => {
