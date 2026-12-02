@@ -1,6 +1,6 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { exams } from '../data/exams.js'
-import Reveal, { revealAll } from './Reveal.jsx'
+import Reveal, { revealAll, resetRevealAll } from './Reveal.jsx'
 import Speak from './Speak.jsx'
 
 const L = (i) => String.fromCharCode(97 + i)
@@ -8,6 +8,7 @@ const L = (i) => String.fromCharCode(97 + i)
 export default function ExamTab({ unit }) {
   const ex = exams[unit.id]
   const [all, setAll] = useState(false)
+  useEffect(() => () => resetRevealAll(), [])
   if (!ex) return <p className="card">Coming soon.</p>
 
   return (
@@ -24,7 +25,7 @@ export default function ExamTab({ unit }) {
             setAll(!all)
           }}
         >
-          {all ? 'Hide all answers' : 'Show all answers'}
+          {all ? 'Hide all answers · إخفاء الإجابات' : 'Show all answers'}
         </button>
       </section>
 

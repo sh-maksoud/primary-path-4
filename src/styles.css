@@ -60,6 +60,9 @@ html.dark {
 
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
+/* never let the page slide sideways on phones */
+html { overflow-x: hidden; }
+body { overflow-x: clip; }
 body {
   margin: 0;
   font-family: var(--f-body);
@@ -873,3 +876,8 @@ html.dark .st-n { color: color-mix(in srgb, var(--c) 50%, white); }
 .st-t { font-weight: 800; font-size: 16px; line-height: 1.25; }
 .st-s { font-size: 12.5px; color: var(--muted); text-align: center !important; }
 @media (max-width: 760px) { .subtabs { grid-template-columns: 1fr 1fr; gap: 8px; } .st-t { font-size: 14px; } .subtab { padding: 8px; } }
+
+/* iPhone zooms in (and the page then slides left/right) when a box with text under 16px is tapped */
+@media (max-width: 760px) {
+  input, select, textarea { font-size: 16px !important; }
+}

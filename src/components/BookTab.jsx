@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import Reveal, { revealAll } from './Reveal.jsx'
+import Reveal, { revealAll, resetRevealAll } from './Reveal.jsx'
 import Speak from './Speak.jsx'
 import GrammarBlock from './GrammarBlock.jsx'
 import { bookPages } from '../data/bookPages.js'
@@ -53,6 +53,7 @@ export default function BookTab({ book, unit, sections, title, titleAr, focus })
     }
   })
   const [all, setAll] = useState(false)
+  useEffect(() => () => resetRevealAll(), [])
   const [pg, setPg] = useState('')
   const [msg, setMsg] = useState('')
   const refs = useRef({})
@@ -187,10 +188,11 @@ export default function BookTab({ book, unit, sections, title, titleAr, focus })
             className="btn sm"
             onClick={() => {
               revealAll(!all)
+              if (!all) setOpen(lessons.map((_, i) => i))
               setAll(!all)
             }}
           >
-            {all ? 'Hide all answers' : 'Show all answers · كل الإجابات'}
+            {all ? 'Hide all answers · إخفاء الإجابات' : 'Show all answers · كل الإجابات'}
           </button>
         </div>
       </section>

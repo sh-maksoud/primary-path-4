@@ -1,8 +1,9 @@
-import { useState } from 'react'
-import Reveal, { revealAll } from './Reveal.jsx'
+import { useEffect, useState } from 'react'
+import Reveal, { revealAll, resetRevealAll } from './Reveal.jsx'
 
 export default function PracticeTab({ unit }) {
   const [all, setAll] = useState(false)
+  useEffect(() => () => resetRevealAll(), [])
   return (
     <div>
       <div className="toolbar">
@@ -16,7 +17,7 @@ export default function PracticeTab({ unit }) {
             setAll(!all)
           }}
         >
-          {all ? 'Hide all answers' : 'Show all answers'}
+          {all ? 'Hide all answers · إخفاء الإجابات' : 'Show all answers'}
         </button>
       </div>
       {unit.practice.map((set, i) => (

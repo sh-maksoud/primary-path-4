@@ -1,12 +1,13 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import Speak from './Speak.jsx'
-import Reveal, { revealAll } from './Reveal.jsx'
+import Reveal, { revealAll, resetRevealAll } from './Reveal.jsx'
 
 const pair = (e) => (Array.isArray(e) ? { en: e[0], ar: e[1] } : e)
 
 export default function GrammarBlock({ g, n, unitLabel }) {
   const [level, setLevel] = useState('easy')
   const [allOpen, setAllOpen] = useState(false)
+  useEffect(() => () => resetRevealAll(), [])
   const more = (g.more || []).map(pair)
   const signals = (g.signals || []).map((s) => (Array.isArray(s) ? { w: s[0], ar: s[1] } : s))
 
