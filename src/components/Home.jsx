@@ -5,6 +5,7 @@ import { allVocab } from '../dict.js'
 import Speak from './Speak.jsx'
 import PageFinder from './PageFinder.jsx'
 import PathMap from './PathMap.jsx'
+import HeroTitle from './HeroTitle.jsx'
 
 function wordOfDay() {
   const d = new Date()
@@ -30,7 +31,7 @@ export default function Home() {
       <section className="hero home-hero">
         <div className="hero-text">
           <p className="hero-kicker">Cambridge</p>
-          <h1 className="sweep">Primary Path 4</h1>
+          <HeroTitle />
           <p className="ar hero-ar keep">ذاكر لوحدك من غير مدرس: حلول الكتب الخارجية بالشرح، كلمات بالنطق والترجمة، قواعد، ألعاب واختبارات.</p>
         </div>
         <div className="search">
