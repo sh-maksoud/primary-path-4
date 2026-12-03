@@ -32,7 +32,7 @@ export default function Home() {
         <div className="hero-text">
           <p className="hero-kicker">Cambridge</p>
           <HeroTitle />
-          <p className="hero-tag">Your Grade 4 English, all in one place.</p>
+          <p className="hero-tag">Everything you need for Primary Path 4, all in one place.</p>
           <div className="hero-chips">
             {last && (
               <a className="chip chip-go" href={last.hash}>▶ Continue · {last.label}</a>
