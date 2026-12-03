@@ -23,8 +23,8 @@ export default function GrammarIndex() {
   return (
     <div>
       <section className="hero small-hero" ref={topRef}>
-        <h1>🧩 All Grammar · كل قواعد المنهج</h1>
-        <p className="ar">اختر القاعدة لتقرأ شرحها بالتفصيل مع الأمثلة والتريكات والأخطاء الشائعة</p>
+        <h1>🧩 All Grammar</h1>
+        <p className="muted">Pick a rule to read it explained with examples, tricks and common mistakes.</p>
       </section>
       <div className="g-index">
         {all.map(({ g, u }, k) => (
@@ -39,8 +39,7 @@ export default function GrammarIndex() {
         <div ref={blockRef} className="g-selected" style={{ '--c': all[sel].u.color }}>
           <div className="g-nav">
             <button className="btn" onClick={() => topRef.current?.scrollIntoView({ behavior: 'smooth' })}>
-              ↑ All rules · كل القواعد
-            </button>
+              ↑ All rules</button>
           </div>
           {/* the rules of the same unit as tabs: Grammar 1 on the right, Grammar 2 on the left */}
           <div className="subtabs" dir="ltr" role="tablist">

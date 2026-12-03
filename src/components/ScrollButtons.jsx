@@ -56,7 +56,7 @@ export default function ScrollButtons() {
           }}
           title="Back to the previous page"
         >
-          ↩ <span className="ar keep">رجوع</span>
+          ↩ Back
         </button>
       )}
       {y > 500 && (

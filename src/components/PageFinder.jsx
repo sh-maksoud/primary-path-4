@@ -5,9 +5,9 @@ import { bookPages } from '../data/bookPages.js'
 import { toLessons } from './BookTab.jsx'
 
 const BOOKS = [
-  { id: 'elite', label: '⭐ Elite · إيليت' },
-  { id: 'diamond', label: '💎 Diamond · دايموند' },
-  { id: 'sheet', label: '📄 School Sheet · الشيت' },
+  { id: 'elite', label: 'Elite' },
+  { id: 'diamond', label: 'Diamond' },
+  { id: 'sheet', label: 'School Sheet' },
 ]
 
 // Search the external books by page number, or jump to a unit.
@@ -38,29 +38,29 @@ export default function PageFinder() {
     if (best && best.d <= 3) {
       setMsg('')
       window.location.hash = `#/unit/${best.u}/${book}/L${best.i}`
-    } else setMsg(`مفيش صفحة ${n} في ${b.label.split('·')[0]} (الترم الأول)`)
+    } else setMsg(`Page ${n} isn't in ${b.label} (1st term).`)
   }
 
   return (
     <form className="card finder" onSubmit={go}>
-      <h3>🔎 ابحث بالصفحة أو بالوحدة</h3>
+      <h3>🔎 Find a page</h3>
       <div className="finder-row">
-        <select value={book} onChange={(e) => setBook(e.target.value)}>
+        <select aria-label="Book" value={book} onChange={(e) => setBook(e.target.value)}>
           {BOOKS.map((b) => (
             <option key={b.id} value={b.id}>{b.label}</option>
           ))}
         </select>
-        <input type="number" min="1" value={pg} onChange={(e) => setPg(e.target.value)} placeholder="رقم الصفحة" />
-        <span className="muted ar">أو</span>
-        <select value={unit} onChange={(e) => setUnit(e.target.value)}>
-          <option value="">📚 اختر الوحدة</option>
+        <input aria-label="Page number" type="number" inputMode="numeric" min="1" value={pg} onChange={(e) => setPg(e.target.value)} placeholder="Page" />
+        <select aria-label="Unit" value={unit} onChange={(e) => setUnit(e.target.value)}>
+          <option value="">Unit</option>
           {units.map((u) => (
-            <option key={u.id} value={u.id}>Unit {u.id} – {u.title}</option>
+            <option key={u.id} value={u.id}>Unit {u.id} · {u.title}</option>
           ))}
         </select>
-        <button className="btn primary" type="submit">افتح ▶</button>
+        <button className="btn primary" type="submit">Go</button>
       </div>
-      {msg && <p className="ar small no-msg">{msg}</p>}
+      <p className="muted small finder-hint">Type a page number, or pick a unit.</p>
+      {msg && <p className="small no-msg">{msg}</p>}
     </form>
   )
 }

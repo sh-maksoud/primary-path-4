@@ -21,12 +21,12 @@ export default function GrammarBlock({ g, n, unitLabel }) {
 
 
       <nav className="g-toc ar">
-        <a href="#" onClick={jump('explain')}>الشرح</a>
-        <a href="#" onClick={jump('form')}>التكوين</a>
-        <a href="#" onClick={jump('examples')}>الأمثلة</a>
-        <a href="#" onClick={jump('steps')}>طريقة الحل</a>
-        <a href="#" onClick={jump('mistakes')}>الأخطاء الشائعة</a>
-        <a href="#" onClick={jump('drills')}>تدريبات متدرجة</a>
+        <a href="#" onClick={jump('explain')}>Explanation</a>
+        <a href="#" onClick={jump('form')}>Form</a>
+        <a href="#" onClick={jump('examples')}>Examples</a>
+        <a href="#" onClick={jump('steps')}>How to answer</a>
+        <a href="#" onClick={jump('mistakes')}>Mistakes</a>
+        <a href="#" onClick={jump('drills')}>Drills</a>
       </nav>
 
       <div data-anchor="explain" className="anchor" />
@@ -40,7 +40,7 @@ export default function GrammarBlock({ g, n, unitLabel }) {
 
       {signals.length > 0 && (
         <div className="signals">
-          <h4>🔑 Key words · الكلمات الدالة (لو شفتها افتكر القاعدة دي)</h4>
+          <h4>🔑 Key words</h4>
           <div className="signal-list">
             {signals.map((s, i) => (
               <span key={i} className="signal">
@@ -53,7 +53,7 @@ export default function GrammarBlock({ g, n, unitLabel }) {
 
       {g.uses && (
         <>
-          <h4>📌 When do we use it? · متى نستخدمها؟</h4>
+          <h4>📌 When do we use it?</h4>
           <ol className="uses">
             {g.uses.map((u, i) => (
               <li key={i}>
@@ -75,7 +75,7 @@ export default function GrammarBlock({ g, n, unitLabel }) {
       <div data-anchor="examples" className="anchor" />
       {g.examples && (
         <>
-          <h4>🗂️ Examples · أمثلة</h4>
+          <h4>🗂️ Examples</h4>
           <ExampleList list={[...g.examples, ...more]} />
         </>
       )}
@@ -84,7 +84,7 @@ export default function GrammarBlock({ g, n, unitLabel }) {
 
       {g.notes && (
         <div className="notes">
-          <h4>📝 Important notes · ملاحظات مهمة</h4>
+          <h4>📝 Important notes</h4>
           <ul className="ar">
             {g.notes.map((t, i) => (
               <li key={i}>{t}</li>
@@ -96,7 +96,7 @@ export default function GrammarBlock({ g, n, unitLabel }) {
       <div data-anchor="steps" className="anchor" />
       {g.steps && (
         <div className="steps-box">
-          <h4>🪜 How to answer an exam question · خطوات حل أي سؤال</h4>
+          <h4>🪜 How to answer an exam question</h4>
           <ol className="ar">
             {g.steps.map((t, i) => (
               <li key={i}>{t}</li>
@@ -107,7 +107,7 @@ export default function GrammarBlock({ g, n, unitLabel }) {
 
       {g.tricks && (
         <div className="tricks">
-          <h4>💡 Tricks · تريكات وحِيَل للحفظ</h4>
+          <h4>💡 Tricks</h4>
           <ul className="ar">
             {g.tricks.map((t, i) => (
               <li key={i}>{t}</li>
@@ -118,7 +118,7 @@ export default function GrammarBlock({ g, n, unitLabel }) {
 
       {g.exam && (
         <div className="exam-tips">
-          <h4>🎯 Exam tips · نصائح الامتحان</h4>
+          <h4>🎯 Exam tips</h4>
           <ul className="ar">
             {g.exam.map((t, i) => (
               <li key={i}>{t}</li>
@@ -130,7 +130,7 @@ export default function GrammarBlock({ g, n, unitLabel }) {
       <div data-anchor="mistakes" className="anchor" />
       {g.mistakes && (
         <div className="mistakes">
-          <h4>⚠️ Common mistakes · أخطاء شائعة</h4>
+          <h4>⚠️ Common mistakes</h4>
           {g.mistakes.map((m, i) => (
             <div key={i} className="mistake">
               <div className="wrong">✗ {m.wrong}</div>
@@ -143,7 +143,7 @@ export default function GrammarBlock({ g, n, unitLabel }) {
 
       {g.check && (
         <div className="check">
-          <h4>✅ Quick check · تأكد من فهمك</h4>
+          <h4>✅ Quick check</h4>
           <QA items={g.check} />
         </div>
       )}
@@ -151,13 +151,13 @@ export default function GrammarBlock({ g, n, unitLabel }) {
       <div data-anchor="drills" className="anchor" />
       {g.drills && (
         <div className="drills">
-          <h4>🏋️ Graded drills · تدريبات متدرجة بالحل</h4>
+          <h4>🏋️ Graded drills</h4>
           <div className="toolbar">
             <div className="chips">
               {[
-                ['easy', '🟢 Easy · سهل'],
-                ['medium', '🟡 Medium · متوسط'],
-                ['hard', '🔴 Exam level · مستوى الامتحان'],
+                ['easy', '🟢 Easy'],
+                ['medium', '🟡 Medium'],
+                ['hard', '🔴 Exam level'],
               ].map(([k, label]) => (
                 <button key={k} className={level === k ? 'chip on' : 'chip'} onClick={() => setLevel(k)}>
                   {label}

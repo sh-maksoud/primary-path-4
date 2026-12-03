@@ -64,7 +64,7 @@ export default function VocabTab({ unit }) {
 
       {unit.tips && unit.tips.length > 0 && (
         <section className="card tip-card">
-          <h3>💡 Vocabulary tricks · تريكات الكلمات</h3>
+          <h3>💡 Vocabulary tricks</h3>
           <ul className="ar">
             {unit.tips.map((t, i) => (
               <li key={i}>{t}</li>
@@ -92,7 +92,7 @@ function Flashcards({ words }) {
           <div className="flash-face">
             <div className="flash-word">{w.w}</div>
             <Speak text={w.w} />
-            <p className="muted small">Tap to see the meaning · اضغط لترى المعنى</p>
+            <p className="muted small">Tap to see the meaning</p>
           </div>
         ) : (
           <div className="flash-face">

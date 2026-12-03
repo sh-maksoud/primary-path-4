@@ -12,9 +12,9 @@ import SubTabs from './SubTabs.jsx'
 import { BOOK_UNITS, useBook } from '../books.js'
 
 const BOOKS = {
-  sheet: { title: '📄 School Sheet – 1st Term', titleAr: 'شيت المدرسة – الترم الأول (بالإجابات النموذجية)' },
-  diamond: { title: '💎 Diamond Book', titleAr: 'كتاب دايموند – بالإجابات النموذجية' },
-  elite: { title: '⭐ Elite Book', titleAr: 'كتاب إيليت – بالإجابات النموذجية' },
+  sheet: { title: '📄 School Sheet – 1st Term', titleAr: 'With model answers' },
+  diamond: { title: '💎 Diamond Book', titleAr: '1st term · with model answers' },
+  elite: { title: '⭐ Elite Book', titleAr: '1st term · with model answers' },
 }
 
 const TABS = [
@@ -32,9 +32,9 @@ const TABS = [
 ]
 
 const GROUPS = [
-  { id: 'books', en: 'Books', ar: '① الكتب الخارجية', color: '#c2410c' },
-  { id: 'learn', en: 'Learn', ar: '② تعلّم', color: '#2456d6' },
-  { id: 'practice', en: 'Practise', ar: '③ تدرّب', color: '#17924b' },
+  { id: 'books', en: 'Books', ar: 'Books', color: '#c2410c' },
+  { id: 'learn', en: 'Learn', ar: 'Learn', color: '#2456d6' },
+  { id: 'practice', en: 'Practise', ar: 'Practise', color: '#17924b' },
 ]
 
 export default function UnitPage({ unit, tab: tabProp, focus }) {
@@ -102,7 +102,7 @@ export default function UnitPage({ unit, tab: tabProp, focus }) {
       {/* always-visible bar: which unit + which section, with a list to jump anywhere */}
       <div className="unit-bar">
         <label className="ub-field">
-          <span className="ub-lbl ar keep">الوحدة</span>
+          <span className="ub-lbl">Unit</span>
           <select
             className="unit-pick"
             value={unit.id}
@@ -111,13 +111,13 @@ export default function UnitPage({ unit, tab: tabProp, focus }) {
           >
             {units.map((u) => (
               <option key={u.id} value={u.id}>
-                {u.emoji} Unit {u.id} – {u.title}
+                {u.emoji} Unit {u.id}
               </option>
             ))}
           </select>
         </label>
         <label className="ub-field grow">
-          <span className="ub-lbl ar keep">القسم</span>
+          <span className="ub-lbl">Section</span>
         <SectionSelect unit={unit} visible={visible} tab={tab} />
         </label>
         {/* book tabs put their lesson list here, so it stays fixed with the unit bar */}
@@ -130,7 +130,7 @@ export default function UnitPage({ unit, tab: tabProp, focus }) {
           if (!list.length) return null
           return (
             <div key={g.id} className={`tab-group ${cur && cur.g === g.id ? 'cur' : ''}`}>
-              <div className="tab-group-t ar keep">{g.ar}</div>
+              <div className="tab-group-t">{g.en}</div>
               <div className="tab-group-row">
                 {list.map((t) => (
                   <a key={t.id} href={`#/unit/${unit.id}/${t.id}`} className={tab === t.id ? 'tab active' : 'tab'}>
@@ -147,7 +147,7 @@ export default function UnitPage({ unit, tab: tabProp, focus }) {
       <div className="tab-body page-in" key={tab}>{body}</div>
 
       <div className="goto card">
-        <span className="ar keep">📂 روح لقسم تاني في Unit {unit.id}:</span>
+        <span>📂 Go to another section:</span>
         <SectionSelect unit={unit} visible={visible} tab={tab} />
       </div>
 
@@ -172,10 +172,10 @@ function SectionSelect({ unit, visible, tab }) {
         const list = visible.filter((t) => t.g === g.id)
         if (!list.length) return null
         return (
-          <optgroup key={g.id} label={g.ar}>
+          <optgroup key={g.id} label={g.en}>
             {list.map((t) => (
               <option key={t.id} value={t.id}>
-                {t.icon} {t.en} – {t.ar}
+                {t.icon} {t.en}
               </option>
             ))}
           </optgroup>
@@ -191,7 +191,7 @@ function BookLoader({ book, unit, title, titleAr, focus }) {
     return (
       <div className="card loading-book">
         <span className="spinner" aria-hidden="true" />
-        <span className="ar keep">جاري تحميل الكتاب…</span>
+        <span>Loading the book…</span>
       </div>
     )
   if (!data[unit.id]) return <p className="card">Not available for this unit yet.</p>

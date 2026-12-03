@@ -5,10 +5,10 @@ import { saveBest, getBest, starsFor } from './progress.js'
 import Confetti from './Confetti.jsx'
 
 const SOURCES = [
-  { id: 'site', label: '🏆 أسئلة الموقع', en: 'Site quiz' },
-  { id: 'sheet', label: '📄 الشيت', en: 'School Sheet', book: true },
-  { id: 'elite', label: '⭐ إيليت', en: 'Elite', book: true },
-  { id: 'diamond', label: '💎 دايموند', en: 'Diamond', book: true },
+  { id: 'site', label: '🏆 Site questions', en: 'Site quiz' },
+  { id: 'sheet', label: '📄 School Sheet', en: 'School Sheet', book: true },
+  { id: 'elite', label: '⭐ Elite', en: 'Elite', book: true },
+  { id: 'diamond', label: '💎 Diamond', en: 'Diamond', book: true },
 ]
 
 function shuffle(a) {
@@ -102,19 +102,19 @@ export default function FinalExam() {
     <div className="page-in">
       <section className="hero small-hero hero-flex">
         <div>
-          <h1>🏆 Final Test · الاختبار الشامل</h1>
-          <p className="ar">اختار الوحدات والمصادر وعدد الأسئلة، وابدأ — الأسئلة من الموقع ومن الشيت ودايموند وإيليت</p>
+          <h1>🏆 Final Test</h1>
+          <p className="muted">Choose units, sources and how many questions, then start. Questions come from the site, the School Sheet, Elite and Diamond.</p>
         </div>
         <div className="exam-stats">
-          <div><b>{pool.length}</b><span>سؤال متاح</span></div>
-          <div><b>{best === null ? '—' : best + '%'}</b><span>أفضل نتيجة</span></div>
-          <div><b>{hist.length}</b><span>محاولات</span></div>
+          <div><b>{pool.length}</b><span>questions</span></div>
+          <div><b>{best === null ? '—' : best + '%'}</b><span>best score</span></div>
+          <div><b>{hist.length}</b><span>tries</span></div>
         </div>
       </section>
 
       <div className="exam-setup">
         <div className="card setup-card">
-          <h3>1️⃣ Units · الوحدات</h3>
+          <h3>1️⃣ Units</h3>
           <div className="chips">
             {units.map((u) => (
               <button
@@ -128,15 +128,15 @@ export default function FinalExam() {
             ))}
           </div>
           <div className="row-btns">
-            <button className="btn sm" onClick={() => setPicked(units.map((u) => u.id))}>الكل</button>
-            <button className="btn sm" onClick={() => setPicked([1, 2, 3, 4])}>الترم الأول (1–4)</button>
-            <button className="btn sm" onClick={() => setPicked([5, 6, 7, 8, 9])}>الترم الثاني (5–9)</button>
-            <button className="btn sm" onClick={() => setPicked([])}>إلغاء</button>
+            <button className="btn sm" onClick={() => setPicked(units.map((u) => u.id))}>All</button>
+            <button className="btn sm" onClick={() => setPicked([1, 2, 3, 4])}>Term 1 (1–4)</button>
+            <button className="btn sm" onClick={() => setPicked([5, 6, 7, 8, 9])}>Term 2 (5–9)</button>
+            <button className="btn sm" onClick={() => setPicked([])}>None</button>
           </div>
         </div>
 
         <div className="card setup-card">
-          <h3>2️⃣ Sources · مصادر الأسئلة</h3>
+          <h3>2️⃣ Sources</h3>
           <div className="chips">
             {SOURCES.map((s) => (
               <button key={s.id} className={srcs.includes(s.id) ? 'chip on' : 'chip'} onClick={() => toggleIn(srcs, setSrcs, s.id)}>
@@ -144,13 +144,13 @@ export default function FinalExam() {
               </button>
             ))}
           </div>
-          <p className="muted small ar">الشيت وإيليت للوحدات 1–4، ودايموند للوحدات 1–5</p>
+          <p className="muted small">School Sheet and Elite cover Units 1–4; Diamond covers Units 1–5.</p>
         </div>
 
         <div className="card setup-card">
-          <h3>3️⃣ Settings · الإعدادات</h3>
+          <h3>3️⃣ Settings</h3>
           <div className="set-row">
-            <span className="ar">عدد الأسئلة:</span>
+            <span>Questions:</span>
             <div className="chips">
               {[10, 20, 30, 50].map((n) => (
                 <button key={n} className={count === n ? 'chip on' : 'chip'} onClick={() => setCount(n)}>{n}</button>
@@ -158,17 +158,17 @@ export default function FinalExam() {
             </div>
           </div>
           <div className="set-row">
-            <span className="ar">طريقة الحل:</span>
+            <span>Mode:</span>
             <div className="chips">
-              <button className={mode === 'learn' ? 'chip on' : 'chip'} onClick={() => setMode('learn')}>📖 تعلّم (التصحيح فورًا)</button>
-              <button className={mode === 'exam' ? 'chip on' : 'chip'} onClick={() => setMode('exam')}>📝 امتحان (النتيجة في الآخر)</button>
+              <button className={mode === 'learn' ? 'chip on' : 'chip'} onClick={() => setMode('learn')}>📖 Learn (check each answer)</button>
+              <button className={mode === 'exam' ? 'chip on' : 'chip'} onClick={() => setMode('exam')}>📝 Exam (score at the end)</button>
             </div>
           </div>
           <div className="set-row">
-            <span className="ar">مؤقت:</span>
+            <span>Timer:</span>
             <div className="chips">
-              <button className={!timer ? 'chip on' : 'chip'} onClick={() => setTimer(false)}>بدون</button>
-              <button className={timer ? 'chip on' : 'chip'} onClick={() => setTimer(true)}>⏱️ دقيقة لكل سؤال</button>
+              <button className={!timer ? 'chip on' : 'chip'} onClick={() => setTimer(false)}>Off</button>
+              <button className={timer ? 'chip on' : 'chip'} onClick={() => setTimer(true)}>⏱️ 1 minute per question</button>
             </div>
           </div>
         </div>
@@ -176,13 +176,13 @@ export default function FinalExam() {
 
       <div className="start-wrap">
         <button className="btn primary big pulse" disabled={pool.length < 1} onClick={() => start()}>
-          ▶ ابدأ الاختبار ({Math.min(count, pool.length)} سؤال)
+          ▶ Start the test ({Math.min(count, pool.length)} questions)
         </button>
       </div>
 
       {hist.length > 0 && (
         <div className="card">
-          <h3>📈 آخر محاولاتك</h3>
+          <h3>📈 Your last tries</h3>
           <div className="hist">
             {hist.map((h, i) => (
               <div key={i} className="hist-bar" title={`${h.pct}% · ${h.date}`}>
@@ -235,22 +235,22 @@ function Runner({ questions, mode, timer, onFinish, onRetry, onNew, onExit }) {
           <h2>{correct} / {questions.length} · {pct}%</h2>
           <div className="pbar"><div style={{ width: pct + '%' }} /></div>
           <p className="ar">
-            {pct >= 90 ? 'ممتاز! أنت جاهز للامتحان 🌟' : pct >= 70 ? 'جيد جدًا! راجع الأسئلة الغلط تحت 👇' : 'ولا يهمك! راجع الأخطاء وحاول تاني 💪'}
+            {pct >= 90 ? 'Excellent! You are ready for the exam 🌟' : pct >= 70 ? 'Very good! Review the wrong answers below 👇' : 'Keep going! Review your mistakes and try again 💪'}
           </p>
           <div className="row-btns center">
-            {wrong.length > 0 && <button className="btn primary" onClick={() => onRetry(wrong)}>🔁 أعد الأسئلة الغلط ({wrong.length})</button>}
-            <button className="btn" onClick={onNew}>🎲 اختبار جديد</button>
-            <button className="btn" onClick={onExit}>⚙️ الإعدادات</button>
+            {wrong.length > 0 && <button className="btn primary" onClick={() => onRetry(wrong)}>🔁 Retry wrong answers ({wrong.length})</button>}
+            <button className="btn" onClick={onNew}>🎲 New test</button>
+            <button className="btn" onClick={onExit}>⚙️ Settings</button>
           </div>
         </div>
-        <h3 className="ar">مراجعة الإجابات</h3>
+        <h3>Review your answers</h3>
         {questions.map((x, k) => {
           const ok = answers[k] === x.answer
           return (
             <div key={k} className={`card review ${ok ? 'ok' : 'no'}`}>
               <p className="q"><span className="qn">{k + 1}</span> {x.q}</p>
               {!ok && answers[k] !== undefined && <p className="wrong">✗ {x.options[answers[k]]}</p>}
-              {answers[k] === undefined && <p className="muted ar">لم تُجب</p>}
+              {answers[k] === undefined && <p className="muted">Not answered</p>}
               <p className="right">✓ {x.options[x.answer]}</p>
               {x.why && <p className="ar small">{x.why}</p>}
               <small className="muted">Unit {x.unit} · {x.src}</small>
@@ -268,7 +268,7 @@ function Runner({ questions, mode, timer, onFinish, onRetry, onNew, onExit }) {
   return (
     <div className="page-in runner">
       <div className="run-top card">
-        <button className="btn sm" onClick={onExit}>✕ خروج</button>
+        <button className="btn sm" onClick={onExit}>✕ Exit</button>
         <div className="run-prog">
           <div className="pbar"><div style={{ width: ((i + 1) / questions.length) * 100 + '%' }} /></div>
           <small>Question {i + 1} / {questions.length}</small>
@@ -294,18 +294,18 @@ function Runner({ questions, mode, timer, onFinish, onRetry, onNew, onExit }) {
         </div>
         {showFb && (
           <p className={`feedback pop-in ${chosen === q.answer ? 'ok' : 'no'}`}>
-            {chosen === q.answer ? '✓ Correct! برافو 🎉' : `✗ The answer is: ${q.options[q.answer]}`}
+            {chosen === q.answer ? '✓ Correct! 🎉' : `✗ The answer is: ${q.options[q.answer]}`}
             {q.why && <span className="ar">{q.why}</span>}
           </p>
         )}
       </div>
 
       <div className="run-nav">
-        <button className="btn" disabled={i === 0} onClick={() => setI(i - 1)}>◀ السابق</button>
+        <button className="btn" disabled={i === 0} onClick={() => setI(i - 1)}>◀ Back</button>
         {i < questions.length - 1 ? (
-          <button className="btn primary" onClick={() => setI(i + 1)}>التالي ▶</button>
+          <button className="btn primary" onClick={() => setI(i + 1)}>Next ▶</button>
         ) : (
-          <button className="btn primary" onClick={end}>✅ إنهاء وعرض النتيجة ({answeredCount}/{questions.length})</button>
+          <button className="btn primary" onClick={end}>✅ Finish and see score ({answeredCount}/{questions.length})</button>
         )}
       </div>
       <div className="dots">

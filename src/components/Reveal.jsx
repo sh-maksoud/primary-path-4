@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react'
 // opened afterwards follow it too.
 let allOpen = false
 
-export default function Reveal({ children, label = 'Show answer · الإجابة' }) {
+export default function Reveal({ children, label = 'Show answer' }) {
   const [open, setOpen] = useState(() => allOpen)
   useEffect(() => {
     const on = (e) => setOpen(e.detail)
@@ -15,7 +15,7 @@ export default function Reveal({ children, label = 'Show answer · الإجاب�
   return (
     <div className="reveal">
       <button type="button" className={`reveal-btn ${open ? 'open' : ''}`} onClick={() => setOpen((o) => !o)}>
-        {open ? 'Hide · إخفاء' : label}
+        {open ? 'Hide' : label}
       </button>
       {open && <div className="reveal-body">{children}</div>}
     </div>

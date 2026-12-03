@@ -14,9 +14,9 @@ export default function ExamTab({ unit }) {
   return (
     <div>
       <section className="card exam-intro">
-        <h2>📋 Exam Practice · نماذج امتحانات</h2>
+        <h2>📋 Exam Practice</h2>
         <p className="ar">
-          أسئلة على نمط الكتب الخارجية والامتحانات: اختيار من متعدد، أكمل، صحّح الخطأ، أعد الكتابة، حوار، وقطعة قراءة — كلها بالإجابات النموذجية.
+          Questions in the style of the books and exams: multiple choice, complete, correct the mistake, rewrite, dialogue and reading — all with model answers.
         </p>
         <button
           className="btn"
@@ -25,12 +25,12 @@ export default function ExamTab({ unit }) {
             setAll(!all)
           }}
         >
-          {all ? 'Hide all answers · إخفاء الإجابات' : 'Show all answers'}
+          {all ? 'Hide all answers' : 'Show all answers'}
         </button>
       </section>
 
       <section className="card">
-        <h3>A. Choose the correct answer · اختر الإجابة الصحيحة</h3>
+        <h3>A. Choose the correct answer</h3>
         <ol className="qa">
           {ex.choose.map(([q, opts, a], i) => (
             <li key={i}>
@@ -53,7 +53,7 @@ export default function ExamTab({ unit }) {
       </section>
 
       <section className="card">
-        <h3>B. Complete with words from the box · أكمل من الصندوق</h3>
+        <h3>B. Complete with words from the box</h3>
         <div className="word-box">
           {ex.complete.box.map((b) => (
             <span key={b}>{b}</span>
@@ -72,7 +72,7 @@ export default function ExamTab({ unit }) {
       </section>
 
       <section className="card">
-        <h3>C. Find and correct the mistake · صحّح الخطأ</h3>
+        <h3>C. Find and correct the mistake</h3>
         <ol className="qa">
           {ex.correct.map(([w, r], i) => (
             <li key={i}>
@@ -86,7 +86,7 @@ export default function ExamTab({ unit }) {
       </section>
 
       <section className="card">
-        <h3>D. Rewrite / Do as shown between brackets · أعد الكتابة</h3>
+        <h3>D. Rewrite / Do as shown between brackets</h3>
         <ol className="qa">
           {ex.rewrite.map(([q, a], i) => (
             <li key={i}>
@@ -100,12 +100,12 @@ export default function ExamTab({ unit }) {
       </section>
 
       <section className="card">
-        <h3>E. Complete the dialogue · أكمل الحوار</h3>
+        <h3>E. Complete the dialogue</h3>
         <ol className="qa">
           {ex.dialogue.map(([q, a], i) => (
             <li key={i}>
               <p className="q">{q}</p>
-              <Reveal label="Model answer · إجابة نموذجية">
+              <Reveal label="Model answer">
                 <p className="a">{a}</p>
               </Reveal>
             </li>
@@ -114,7 +114,7 @@ export default function ExamTab({ unit }) {
       </section>
 
       <section className="card">
-        <h3>F. Read and answer · اقرأ ثم أجب</h3>
+        <h3>F. Read and answer</h3>
         <h4>{ex.passage.title}</h4>
         <div className="passage">
           <p>{ex.passage.text}</p>

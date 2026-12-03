@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { lookupPhrase } from '../dict.js'
 import Speak from './Speak.jsx'
 import { addLearned, isLearned } from './progress.js'
+import { translateOnline } from '../onlineTranslate.js'
 
 // Tap / click any English word anywhere on the site → its Arabic meaning pops up.
 const IGNORE =
@@ -23,7 +24,22 @@ const isW = (c) => /[A-Za-z'’-]/.test(c)
 
 export default function TapTranslate({ enabled }) {
   const [pop, setPop] = useState(null)
+  const [online, setOnline] = useState(null) // { word, ar } or { word, error } or { word, loading }
   const ref = useRef(null)
+
+  // a word that is not in the site's dictionary → translate it over the internet
+  useEffect(() => {
+    if (!pop || pop.hit) return
+    const w = pop.word
+    let live = true
+    setOnline({ word: w, loading: true })
+    translateOnline(w)
+      .then((ar) => live && setOnline({ word: w, ar }))
+      .catch(() => live && setOnline({ word: w, error: true }))
+    return () => {
+      live = false
+    }
+  }, [pop])
 
   useEffect(() => {
     if (!enabled) {
@@ -115,12 +131,12 @@ export default function TapTranslate({ enabled }) {
                 setPop({ ...pop })
               }}
             >
-              {isLearned(key) ? '★ محفوظة في كلماتي' : '☆ احفظ في كلماتي'}
+              {isLearned(key) ? '★ Saved' : '☆ Save word'}
             </button>
           </div>
         </>
       ) : (
-        <div className="tt-none ar keep">مش موجودة في قاموس الموقع</div>
+        <OnlineMeaning o={online && online.word === word ? online : { loading: true }} word={word} onSave={() => setPop({ ...pop })} />
       )}
       <a
         className="tt-google"
@@ -131,5 +147,26 @@ export default function TapTranslate({ enabled }) {
         Google Translate ↗
       </a>
     </div>
+  )
+}
+
+function OnlineMeaning({ o, word, onSave }) {
+  if (o.loading) return <div className="tt-ar tt-loading">…</div>
+  if (o.error) return <div className="tt-none">Couldn't translate this word now. Check your internet connection.</div>
+  return (
+    <>
+      <div className="tt-ar ar keep">{o.ar}</div>
+      <div className="tt-actions">
+        <button
+          className={`tt-save ${isLearned(word) ? 'on' : ''}`}
+          onClick={() => {
+            addLearned({ w: word, ar: o.ar })
+            onSave()
+          }}
+        >
+          {isLearned(word) ? '★ Saved' : '☆ Save word'}
+        </button>
+      </div>
+    </>
   )
 }

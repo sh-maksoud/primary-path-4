@@ -19,41 +19,41 @@ export default function MyWords() {
   return (
     <div>
       <section className="page-head">
-        <h1>⭐ Saved words · <span className="ar keep">كلماتي المحفوظة</span></h1>
+        <h1>⭐ Saved words</h1>
         <p className="ar keep">
-          دي صفحتك الخاصة: أي كلمة صعبة عليك احفظها هنا بالنجمة ☆ عشان تراجعها بعدين لحد ما تحفظها.
+          Your own list: save any hard word with the star ☆ and review it here until you know it.
         </p>
       </section>
 
       <div className="howto card">
         <div className="howto-step">
           <span className="howto-ic">👆</span>
-          <span className="ar keep">اضغط على أي كلمة إنجليزية في الموقع ← تظهر ترجمتها ← اضغط «☆ احفظ في كلماتي»</span>
+          <span>Tap any English word on the site, then tap “☆ Save word”.</span>
         </div>
         <div className="howto-step">
           <span className="howto-ic">☆</span>
-          <span className="ar keep">أو اضغط النجمة جنب أي كلمة في تبويب Vocabulary</span>
+          <span>Or tap the star next to any word in Vocabulary.</span>
         </div>
         <div className="howto-step">
           <span className="howto-ic">🧠</span>
-          <span className="ar keep">ارجع هنا واختبر نفسك. لما تحفظ الكلمة شيل النجمة ★</span>
+          <span>Come back here to test yourself. When you know a word, remove its star ★.</span>
         </div>
       </div>
 
       {list.length === 0 ? (
         <div className="card center empty">
           <div className="empty-ic">☆</div>
-          <p className="ar keep">لسه مفيش كلمات محفوظة. ابدأ من كلمات الوحدة الأولى واحفظ الكلمات اللي صعبة عليك.</p>
-          <a className="btn primary" href="#/unit/1/vocab">افتح كلمات Unit 1</a>
+          <p>No saved words yet. Start with the Unit 1 words and save the ones you find hard.</p>
+          <a className="btn primary" href="#/unit/1/vocab">Open Unit 1 words</a>
         </div>
       ) : (
         <>
           <div className="toolbar">
-            <span className="ar keep"><b>{list.length}</b> كلمة محفوظة</span>
+            <span><b>{list.length}</b> saved {list.length === 1 ? 'word' : 'words'}</span>
             <div className="chips">
-              <button className={mode === 'list' ? 'chip on' : 'chip'} onClick={() => setMode('list')}>📋 القائمة</button>
-              <button className={mode === 'hide' ? 'chip on' : 'chip'} onClick={() => { setMode('hide'); setOpen({}) }}>🙈 أخفِ المعاني</button>
-              <button className={mode === 'cards' ? 'chip on' : 'chip'} onClick={() => { setMode('cards'); setK(0); setFlip(false) }}>🃏 بطاقات</button>
+              <button className={mode === 'list' ? 'chip on' : 'chip'} onClick={() => setMode('list')}>📋 List</button>
+              <button className={mode === 'hide' ? 'chip on' : 'chip'} onClick={() => { setMode('hide'); setOpen({}) }}>🙈 Hide meanings</button>
+              <button className={mode === 'cards' ? 'chip on' : 'chip'} onClick={() => { setMode('cards'); setK(0); setFlip(false) }}>🃏 Cards</button>
             </div>
           </div>
 
@@ -64,7 +64,7 @@ export default function MyWords() {
                   <div className="flash-face">
                     <div className="flash-word">{list[k % list.length].w}</div>
                     <Speak text={list[k % list.length].w} />
-                    <small className="muted ar keep">اضغط على البطاقة عشان تشوف المعنى</small>
+                    <small className="muted">Tap the card to see the meaning</small>
                   </div>
                 ) : (
                   <div className="flash-face">
@@ -97,7 +97,7 @@ export default function MyWords() {
                   </div>
                   <div className="row-btns">
                     {w.unit && <a className="pill" href={`#/unit/${w.unit}/vocab`}>Unit {w.unit}</a>}
-                    <button className="link-btn ar keep" onClick={() => remove(w)}>حفظتها ✓ شيلها</button>
+                    <button className="link-btn" onClick={() => remove(w)}>I know it ✓ Remove</button>
                   </div>
                 </div>
               ))}

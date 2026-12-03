@@ -29,7 +29,7 @@ export default function WordStudyTab({ unit }) {
       </div>
       {ws.tricks && (
         <div className="tricks">
-          <h4>💡 Tricks · تريكات</h4>
+          <h4>💡 Tricks</h4>
           <ul className="ar">
             {ws.tricks.map((t, i) => (
               <li key={i}>{t}</li>
@@ -39,7 +39,7 @@ export default function WordStudyTab({ unit }) {
       )}
       {ws.twister && (
         <div className="twister">
-          <h4>👅 Tongue twister · جملة لتدريب اللسان</h4>
+          <h4>👅 Tongue twister</h4>
           <p>
             {ws.twister} <Speak text={ws.twister} label="Listen" />
           </p>

@@ -19,8 +19,8 @@ function layout(narrow) {
   if (narrow) {
     // vertical zig-zag
     const W = 400
-    const pts = units.map((u, i) => ({ x: i % 2 ? 290 : 110, y: 80 + i * 150 }))
-    return { W, H: 80 + (units.length - 1) * 150 + 110, pts, vertical: true }
+    const pts = units.map((u, i) => ({ x: i % 2 ? 320 : 80, y: 60 + i * 108 }))
+    return { W, H: 60 + (units.length - 1) * 108 + 70, pts, vertical: true }
   }
   // two rows: term 1 (left → right), term 2 (right → left)
   const W = 1000
@@ -65,8 +65,8 @@ export default function PathMap() {
 
         {!vertical && (
           <>
-            <span className="pm-term t1 ar keep" style={{ left: '2%', top: `${((120 - 95) / H) * 100}%` }}>الترم الأول</span>
-            <span className="pm-term t2 ar keep" style={{ left: '2%', top: '50%' }}>الترم الثاني ↓</span>
+            <span className="pm-term t1 " style={{ left: '2%', top: `${((120 - 95) / H) * 100}%` }}>Term 1</span>
+            <span className="pm-term t2 " style={{ left: '2%', top: '50%' }}>Term 2 ↓</span>
           </>
         )}
 
@@ -82,7 +82,7 @@ export default function PathMap() {
               className={`pm-stop ${isHere ? 'here' : ''} ${p.x > W / 2 ? 'right' : 'left'}`}
               style={{ left: `${(p.x / W) * 100}%`, top: `${(p.y / H) * 100}%`, '--c': u.color, '--i': i }}
             >
-              {isHere && <span className="pm-pin ar keep">📍 كمّل هنا</span>}
+              {isHere && <span className="pm-pin">📍 You are here</span>}
               <span className="pm-dot">
                 <span className="pm-emoji">{u.emoji}</span>
                 <span className="pm-num">{u.id}</span>

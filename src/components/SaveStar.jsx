@@ -13,7 +13,7 @@ export default function SaveStar({ w, ar, unit }) {
         addLearned({ w, ar, unit })
         setOn(isLearned(w))
       }}
-      title={on ? 'محفوظة في كلماتي — اضغط للإزالة' : 'احفظ في كلماتي للمراجعة'}
+      title={on ? 'Saved — tap to remove' : 'Save this word'}
       aria-pressed={on}
     >
       {on ? '★' : '☆'}

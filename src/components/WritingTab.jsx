@@ -25,7 +25,7 @@ export default function WritingTab({ unit }) {
         </ul>
         {w.practice && (
           <>
-            <h4>Practice · تدريب</h4>
+            <h4>Practice</h4>
             <ol className="qa">
               {w.practice.map((q, i) => (
                 <li key={i}>
@@ -42,7 +42,7 @@ export default function WritingTab({ unit }) {
 
       <section className="card">
         <h2>📄 Writing Task: {w.task}</h2>
-        <h4>How to write it · خطوات الكتابة</h4>
+        <h4>How to write it</h4>
         <ol className="ar steps">
           {w.steps.map((s, i) => (
             <li key={i}>{s}</li>
@@ -50,7 +50,7 @@ export default function WritingTab({ unit }) {
         </ol>
         {w.useful && (
           <>
-            <h4>Useful phrases · عبارات مفيدة</h4>
+            <h4>Useful phrases</h4>
             <div className="phrases">
               {w.useful.map((p, i) => (
                 <div key={i} className="phrase">
@@ -62,7 +62,7 @@ export default function WritingTab({ unit }) {
             </div>
           </>
         )}
-        <h4>⭐ Model answer · الإجابة النموذجية</h4>
+        <h4>⭐ Model answer</h4>
         <div className="model">
           {w.model.split('\n').map((line, i) => (
             <p key={i}>{line}</p>

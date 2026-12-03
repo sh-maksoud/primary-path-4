@@ -8,7 +8,7 @@ import { lessonHelp, EXTRA } from '../lessonHelp.js'
 import { explainMcq } from '../explain.js'
 
 const L = (i) => String.fromCharCode(97 + i)
-const PAGE_WORD = { sheet: 'صفحة', diamond: 'صفحة', elite: 'صفحة' }
+const PAGE_WORD = { sheet: 'p.', diamond: 'p.', elite: 'p.' }
 
 // split the flat section list into lessons (by heading)
 export function toLessons(sections, pages) {
@@ -30,12 +30,12 @@ export function toLessons(sections, pages) {
 
 // what kind of lesson is it? (used to group the lesson list)
 const KINDS = [
-  { id: 'grammar', short: '📘 القواعد', ar: '📘 القواعد (Grammar)', re: /grammar|conditional|pronoun|comparative|superlative|perfect|used to|adjectives? (with|ending)|also, too|irregular/i },
-  { id: 'vocab', short: '🔤 الكلمات', ar: '🔤 الكلمات (Vocabulary)', re: /key words|vocabulary|pop quiz/i },
-  { id: 'spelling', short: '🗣️ النطق والإملاء', ar: '🗣️ النطق والإملاء (Spelling)', re: /spelling/i },
-  { id: 'reading', short: '📖 القراءة', ar: '📖 القراءة (Reading)', re: /read/i },
-  { id: 'writing', short: '✍️ الكتابة', ar: '✍️ الكتابة (Writing)', re: /writ/i },
-  { id: 'tests', short: '📝 تمارين عامة واختبارات', ar: '📝 تمارين عامة واختبارات', re: /test|model|general|exercises/i },
+  { id: 'grammar', short: '📘 Grammar', ar: '📘 Grammar', re: /grammar|conditional|pronoun|comparative|superlative|perfect|used to|adjectives? (with|ending)|also, too|irregular/i },
+  { id: 'vocab', short: '🔤 Vocabulary', ar: '🔤 Vocabulary', re: /key words|vocabulary|pop quiz/i },
+  { id: 'spelling', short: '🗣️ Spelling', ar: '🗣️ Spelling', re: /spelling/i },
+  { id: 'reading', short: '📖 Reading', ar: '📖 Reading', re: /read/i },
+  { id: 'writing', short: '✍️ Writing', ar: '✍️ Writing', re: /writ/i },
+  { id: 'tests', short: '📝 Tests & revision', ar: '📝 Tests & revision', re: /test|model|general|exercises/i },
 ]
 export const kindOf = (title) => (KINDS.find((k) => k.re.test(title)) || KINDS[KINDS.length - 1]).id
 
@@ -103,59 +103,42 @@ export default function BookTab({ book, unit, sections, title, titleAr, focus })
     if (i >= 0) {
       setMsg('')
       openLesson(i)
-    } else setMsg(`صفحة ${n} مش في Unit ${unit.id} — جرّب «البحث بالصفحة» في الصفحة الرئيسية`)
+    } else setMsg(`Page ${n} isn't in Unit ${unit.id}. Try “Find a page” on the home page.`)
   }
 
   const [target, setTarget] = useState(null)
   useEffect(() => setTarget(document.getElementById('ub-extra')), [])
-  // two short lists instead of one long one: 1) the kind of lessons  2) one lesson of that kind
-  const [kind, setKind] = useState('all')
+  // one lesson list, grouped by kind (Grammar, Vocabulary, …)
   const [one, setOne] = useState('')
   const kindsHere = KINDS.filter((k) => lessons.some((l) => kindOf(l.title) === k.id))
-  const inKind = lessons.map((l, i) => ({ l, i })).filter(({ l }) => kind === 'all' || kindOf(l.title) === kind)
-
   const scrollTo = (i) => setTimeout(() => refs.current[i]?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80)
-  const pickKind = (k) => {
-    setKind(k)
-    setOne('')
-    if (k === 'all') return setOpen([])
-    const ids = lessons.map((l, i) => (kindOf(l.title) === k ? i : -1)).filter((i) => i >= 0)
-    setOpen(ids)
-    if (ids.length) scrollTo(ids[0])
-  }
   const pickOne = (v) => {
     setOne(v)
-    if (v === '') return
+    if (v === '') return setOpen([])
     const i = Number(v)
     setOpen([i])
     scrollTo(i)
   }
+  const shortTitle = (t) => t.replace(/^(Grammar|Vocabulary|Reading|Writing|Spelling Patterns)\s*[–-]\s*/i, '')
 
   const picker = (
-    <>
-      <label className="ub-field lesson-kind">
-        <span className="ub-lbl ar keep">نوع التمارين</span>
-        <select className="section-select" value={kind} onChange={(e) => pickKind(e.target.value)} aria-label="Kind of exercises">
-          <option value="all">📚 الكل</option>
-          {kindsHere.map((k) => (
-            <option key={k.id} value={k.id}>
-              {k.short}
-            </option>
-          ))}
-        </select>
-      </label>
-      <label className="ub-field grow lesson-pick">
-        <span className="ub-lbl ar keep">الدرس</span>
-        <select className="section-select" value={one} onChange={(e) => pickOne(e.target.value)} aria-label="Choose a lesson">
-          <option value="">{kind === 'all' ? 'اختار درس' : 'كل دروس النوع ده'}</option>
-          {inKind.map(({ l, i }) => (
-            <option key={i} value={String(i)}>
-              {i + 1}. {l.title.replace(/^(Grammar|Vocabulary|Reading|Writing|Spelling Patterns)\s*[–-]\s*/i, '')}
-            </option>
-          ))}
-        </select>
-      </label>
-    </>
+    <label className="ub-field grow lesson-pick">
+      <span className="ub-lbl">Lesson</span>
+      <select className="section-select" value={one} onChange={(e) => pickOne(e.target.value)} aria-label="Choose a lesson">
+        <option value="">📚 All lessons</option>
+        {kindsHere.map((k) => (
+          <optgroup key={k.id} label={k.short}>
+            {lessons.map((l, i) =>
+              kindOf(l.title) === k.id ? (
+                <option key={i} value={String(i)}>
+                  {i + 1}. {shortTitle(l.title)}
+                </option>
+              ) : null
+            )}
+          </optgroup>
+        ))}
+      </select>
+    </label>
   )
 
   const allPages = lessons.filter((l) => l.from)
@@ -165,47 +148,39 @@ export default function BookTab({ book, unit, sections, title, titleAr, focus })
   return (
     <div>
       {target && createPortal(picker, target)}
-      <section className="card exam-intro book-intro">
-        <div>
+      <section className="card book-intro">
+        <div className="bi-head">
           <h2>{title}</h2>
-          <p className="ar">{titleAr}</p>
-          {first && (
-            <p className="muted small ar">
-              Unit {unit.id} في الكتاب: {PAGE_WORD[book]} {first.from} → {last.to || last.from} · {lessons.length} دروس
-            </p>
-          )}
+          <p className="muted small">
+            {titleAr}
+            {first && <> · Unit {unit.id}: pages {first.from}–{last.to || last.from} · {lessons.length} lessons</>}
+          </p>
         </div>
-        <form className="page-find" onSubmit={findPage}>
-          <input type="number" min="1" value={pg} onChange={(e) => setPg(e.target.value)} placeholder="رقم الصفحة" />
-          <button className="btn primary" type="submit">🔎 افتح الصفحة</button>
-        </form>
-        {msg && <p className="ar small no-msg">{msg}</p>}
-        <div className="row-btns">
+        <div className="bi-tools">
+          <form className="page-find" onSubmit={findPage}>
+            <input type="number" inputMode="numeric" min="1" value={pg} onChange={(e) => setPg(e.target.value)} placeholder="Page" aria-label="Page number" />
+            <button className="btn primary sm" type="submit">Go</button>
+          </form>
           <button className="btn sm" onClick={() => setOpen(open.length === lessons.length ? [] : lessons.map((_, i) => i))}>
-            {open.length === lessons.length ? '▲ اقفل كل الدروس' : '▼ افتح كل الدروس'}
+            {open.length === lessons.length ? '▲ Close all' : '▼ Open all'}
           </button>
           <button
-            className="btn sm"
+            className={`btn sm ${all ? 'on' : ''}`}
+            title={all ? 'Hide all answers' : 'Show all answers'}
             onClick={() => {
               revealAll(!all)
               if (!all) setOpen(lessons.map((_, i) => i))
               setAll(!all)
             }}
           >
-            {all ? 'Hide all answers · إخفاء الإجابات' : 'Show all answers · كل الإجابات'}
+            {all ? '🙈 Answers' : '👁 Answers'}
           </button>
         </div>
+        {msg && <p className="small no-msg">{msg}</p>}
       </section>
 
       <div className="lessons">
-        {kind !== 'all' && (
-          <div className="kind-note ar keep">
-            معروض: {(KINDS.find((k) => k.id === kind) || {}).short} بس ({inKind.length}) —{' '}
-            <button className="link-btn" onClick={() => pickKind('all')}>اعرض كل الدروس</button>
-          </div>
-        )}
         {lessons.map((l, i) => {
-          if (kind !== 'all' && kindOf(l.title) !== kind) return null
           const isOpen = open.includes(i)
           const r = range(l)
           return (
@@ -230,7 +205,7 @@ export default function BookTab({ book, unit, sections, title, titleAr, focus })
                   <button className="btn sm close-lesson" onClick={() => {
                     setOpen(open.filter((x) => x !== i))
                     refs.current[i]?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-                  }}>▲ اقفل الدرس</button>
+                  }}>▲ Close lesson</button>
                 </div>
               )}
             </section>
@@ -250,21 +225,21 @@ function LessonHelp({ title, unit }) {
   const rule = h.grammar.length > 0 || h.extra.some((k) => k !== 'tests')
   const words = h.vocab && h.vocab.length > 0
   const parts = []
-  if (rule) parts.push('📘 شرح القاعدة')
-  if (words) parts.push('🔤 شرح كلمات الدرس وطريقة حل أسئلتها')
-  if (h.spelling) parts.push('🗣️ شرح النطق والإملاء')
-  if (h.extra.includes('tests') && !rule) parts.push('📝 إزاي تحل الامتحان')
+  if (rule) parts.push('📘 The rule explained')
+  if (words) parts.push('🔤 The words & how to answer')
+  if (h.spelling) parts.push('🗣️ Sounds & spelling')
+  if (h.extra.includes('tests') && !rule) parts.push('📝 How to answer the exam')
   if (!parts.length) {
     return h.link ? (
       <a className="next-step" href={`#/unit/${unit.id}/${h.link.tab}`}>
-        📖 {h.link.en} · <span className="ar">{h.link.ar}</span> ▶
+        📖 {h.link.en} ▶
       </a>
     ) : null
   }
   return (
     <div className="lesson-help">
       <button className="help-btn" onClick={() => setShow(!show)}>
-        <span>{show ? 'اقفل' : parts.join(' + ')}</span> <span>{show ? '▲' : '▼'}</span>
+        <span>{show ? 'Close' : parts.join(' + ')}</span> <span>{show ? '▲' : '▼'}</span>
       </button>
       {show && (
         <div className="help-body page-in">
@@ -284,7 +259,7 @@ function LessonHelp({ title, unit }) {
           })}
           {words && (
             <div className="card notes-card">
-              <h3>📌 إزاي تحل سؤال الكلمات (اختار / أكمل الفراغ)</h3>
+              <h3>📌 How to answer word questions (choose / complete)</h3>
               <ol className="ar">
                 <li>اقرأ الجملة كلها الأول، وحاول تفهم معناها بالعربي قبل ما تبص على الاختيارات.</li>
                 <li>
@@ -297,7 +272,7 @@ function LessonHelp({ title, unit }) {
               </ol>
               {unit.tips && unit.tips.length > 0 && (
                 <>
-                  <h4 className="ar">💡 تريكات تفرّق بين الكلمات اللي شبه بعض</h4>
+                  <h4>💡 Tips for words that look alike</h4>
                   <ul className="ar">
                     {unit.tips.map((t, i) => (
                       <li key={i}>{t}</li>
@@ -310,7 +285,7 @@ function LessonHelp({ title, unit }) {
           {words &&
             h.vocab.map((g) => (
               <div key={g.group} className="card">
-                <h3>🔤 {g.group} – <span className="ar keep">الكلمة ومعناها ومثال عليها</span></h3>
+                <h3>🔤 {g.group} – word, meaning and example</h3>
                 <div className="word-explain">
                   {g.words.map((w) => (
                     <div key={w.w} className="we">
@@ -350,7 +325,7 @@ function LessonHelp({ title, unit }) {
           )}
           {h.spelling && (
             <div className="card">
-              <h3 className="ar">🔊 كلمات على كل نمط (اسمعها وكررها)</h3>
+              <h3>🔊 Words for each pattern (listen and repeat)</h3>
               <div className="ws-groups">
                 {h.spelling.groups.map((g) => (
                   <div key={g.pattern || g.title} className="ws-group">
@@ -373,7 +348,7 @@ function LessonHelp({ title, unit }) {
           ))}
           {h.link && (
             <a className="next-step" href={`#/unit/${unit.id}/${h.link.tab}`}>
-              📖 {h.link.en} · <span className="ar">{h.link.ar}</span> ▶
+              📖 {h.link.en} ▶
             </a>
           )}
         </div>

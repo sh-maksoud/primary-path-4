@@ -8,7 +8,7 @@ export default function PracticeTab({ unit }) {
     <div>
       <div className="toolbar">
         <p className="ar muted">
-          حلّ كل تدريب في كراستك أولًا، ثم اضغط «الإجابة» لتصحح لنفسك. Answer first, then check!
+          Answer each exercise in your notebook first, then tap “Show answer” to check yourself.
         </p>
         <button
           className="btn"
@@ -17,7 +17,7 @@ export default function PracticeTab({ unit }) {
             setAll(!all)
           }}
         >
-          {all ? 'Hide all answers · إخفاء الإجابات' : 'Show all answers'}
+          {all ? 'Hide all answers' : 'Show all answers'}
         </button>
       </div>
       {unit.practice.map((set, i) => (

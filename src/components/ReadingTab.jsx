@@ -7,12 +7,12 @@ export default function ReadingTab({ unit }) {
     <div>
     <SubTabs
       id={`r-${unit.id}`}
-      items={unit.readings.map((r, i) => ({ label: `Reading ${i + 1}`, title: r.title, sub: r.kind === 'Fiction' ? 'قصة (Fiction)' : 'نص معلوماتي (Nonfiction)' }))}
+      items={unit.readings.map((r, i) => ({ label: `Reading ${i + 1}`, title: r.title, sub: r.kind === 'Fiction' ? 'Fiction' : 'Nonfiction' }))}
       render={(i) => <OneReading r={unit.readings[i]} />}
     />
       {unit.oracy && (
         <section className="card">
-          <h2>🗣️ Oracy · مهارة التحدث: {unit.oracy.skill}</h2>
+          <h2>🗣️ Oracy: {unit.oracy.skill}</h2>
           <p className="ar">{unit.oracy.ar}</p>
           <div className="phrases">
             {unit.oracy.phrases.map((p, i) => (
@@ -44,7 +44,7 @@ function OneReading({ r }) {
             <p className="ar">{r.strategyAr}</p>
           </div>
 
-          <h4>What is it about? · عن ماذا يتحدث النص؟</h4>
+          <h4>What is it about?</h4>
           <div className="para">
             <p>{r.summary}</p>
             <Speak text={r.summary} label="Listen" />
@@ -53,7 +53,7 @@ function OneReading({ r }) {
 
           {r.points && (
             <>
-              <h4>Key ideas · الأفكار الأساسية</h4>
+              <h4>Key ideas</h4>
               <ul className="points">
                 {r.points.map((p, j) => (
                   <li key={j}>
@@ -67,7 +67,7 @@ function OneReading({ r }) {
 
           {r.questions && (
             <>
-              <h4>Comprehension questions with model answers · أسئلة الفهم بالإجابات النموذجية</h4>
+              <h4>Comprehension questions with model answers</h4>
               <ol className="qa">
                 {r.questions.map((q, j) => (
                   <li key={j}>

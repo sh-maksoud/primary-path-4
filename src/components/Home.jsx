@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { units } from '../data/index.js'
-import { getBest, starsFor, getStreak, getPoints, getLearned, getLastPlace } from './progress.js'
+import { getBest, starsFor, getStreak, getLastPlace } from './progress.js'
 import { allVocab } from '../dict.js'
 import Speak from './Speak.jsx'
 import PageFinder from './PageFinder.jsx'
@@ -32,10 +32,17 @@ export default function Home() {
         <div className="hero-text">
           <p className="hero-kicker">Cambridge</p>
           <HeroTitle />
-          <p className="ar hero-ar keep">حلول الكتب الخارجية بالشرح، كلمات بالنطق والترجمة، قواعد، ألعاب واختبارات.</p>
+          <p className="hero-tag">Your Grade 4 English, all in one place.</p>
+          <div className="hero-chips">
+            {last && (
+              <a className="chip chip-go" href={last.hash}>▶ Continue · {last.label}</a>
+            )}
+            <span className="chip" title="Days in a row">🔥 {streak} {streak === 1 ? 'day' : 'days'}</span>
+            <span className="chip" title="Stars from the unit quizzes">⭐ {totalStars}/{units.length * 3}</span>
+          </div>
         </div>
         <div className="search">
-          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="🔎 Search any word… ابحث عن كلمة" />
+          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="🔎 Search any word" />
         </div>
       </section>
 
@@ -56,74 +63,36 @@ export default function Home() {
         </section>
       )}
 
-
-      <h2 className="sec-title">🗺️ <span className="ar keep">طريقك في المنهج</span></h2>
-      <p className="ar keep muted path-hint">اضغط على أي محطة عشان تفتح الوحدة. النجوم بتتملي لما تحل «اختبر نفسك» في كل وحدة.</p>
+      <h2 className="sec-title">🗺️ Your learning path</h2>
+      <p className="muted path-hint">Tap a stop to open a unit. Earn stars by taking the quiz in each unit.</p>
       <PathMap />
+
+      <PageFinder />
 
       <a className="story-card" href="https://pygmalion-lemon.vercel.app/" target="_blank" rel="noopener">
         <span className="sc-ic" aria-hidden="true">🎭</span>
         <span className="sc-text">
-          <b>Pygmalion · <span className="ar keep">قصة المنهج</span></b>
-          <small className="ar keep">شرح القصة فصل فصل بالترجمة والأسئلة والإجابات — بتفتح في صفحة جديدة</small>
+          <b>Pygmalion · The class reader</b>
+          <small>Every chapter explained, with translation, questions and answers.</small>
         </span>
         <span className="sc-go" aria-hidden="true">↗</span>
       </a>
 
-      <PageFinder />
-
-      <div className="stat-row">
-        <div className="stat s1"><b>🔥 {streak}</b><span className="ar keep">أيام متتالية</span></div>
-        <div className="stat s2"><b>⭐ {totalStars}<small>/{units.length * 3}</small></b><span className="ar keep">نجوم الوحدات</span></div>
-        <div className="stat s3"><b>🎮 {getPoints()}</b><span className="ar keep">نقاط الألعاب</span></div>
-        <a className="stat s4" href="#/words"><b>⭐ {getLearned().length}</b><span className="ar keep">كلماتي المحفوظة</span></a>
-      </div>
-
-      <div className="home-row">
-        <div className="card wod">
-          <div className="wod-t">🌟 Word of the Day · <span className="ar keep">كلمة اليوم</span></div>
+      <div className="card wod">
+        <div className="wod-t">🌟 Word of the day</div>
+        <div className="wod-main">
           <div className="wod-w">
             {wod.w} <Speak text={wod.w} small />
           </div>
           <div className="wod-ar ar keep">{wod.ar}</div>
-          {wod.def && <div className="def">{wod.def}</div>}
-          {wod.ex && (
-            <div className="ex">
-              “{wod.ex}” <Speak text={wod.ex} small />
-            </div>
-          )}
-          <a className="pill" href={`#/unit/${wod.unit}/vocab`}>Unit {wod.unit}</a>
         </div>
-
-        <div className="quick">
-          {last && (
-            <a className="quick-card qc-cont" href={last.hash}>
-              <span className="qc-ic">▶</span>
-              <span>
-                <b className="ar keep">كمّل من حيث توقفت</b>
-                <small>{last.label}</small>
-              </span>
-            </a>
-          )}
-          <a className="quick-card qc-story" href="https://pygmalion-lemon.vercel.app/" target="_blank" rel="noopener">
-            <span className="qc-ic">🎭</span>
-            <span><b>Story · Pygmalion</b><small className="ar keep">موقع القصة (صفحة جديدة)</small></span>
-          </a>
-          <a className="quick-card qc-games" href="#/games">
-            <span className="qc-ic">🎮</span>
-            <span><b>Games</b><small className="ar keep">العب واتعلم الكلمات</small></span>
-          </a>
-          <a className="quick-card qc-grammar" href="#/grammar">
-            <span className="qc-ic">🧩</span>
-            <span><b>Grammar</b><small className="ar keep">كل القواعد في مكان واحد</small></span>
-          </a>
-          <a className="quick-card qc-exam" href="#/exam">
-            <span className="qc-ic">🏆</span>
-            <span><b>Final Test</b><small className="ar keep">اختبار شامل على كل الوحدات</small></span>
-          </a>
-        </div>
+        {wod.ex && (
+          <div className="ex">
+            “{wod.ex}” <Speak text={wod.ex} small />
+          </div>
+        )}
+        <a className="pill" href={`#/unit/${wod.unit}/vocab`}>Unit {wod.unit}</a>
       </div>
-
     </div>
   )
 }

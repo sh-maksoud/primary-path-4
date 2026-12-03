@@ -7,10 +7,10 @@ import Speak from './Speak.jsx'
 import Confetti from './Confetti.jsx'
 
 const GAMES = [
-  { id: 'match', icon: '🧩', en: 'Match it', ar: 'وصّل الكلمة بمعناها', color: '#2456d6' },
-  { id: 'meaning', icon: '⚡', en: 'Meaning race', ar: 'سباق المعاني (60 ثانية)', color: '#c2410c' },
-  { id: 'spell', icon: '🎧', en: 'Listen & spell', ar: 'اسمع واكتب الكلمة', color: '#17924b' },
-  { id: 'scramble', icon: '🔀', en: 'Unscramble', ar: 'رتّب الحروف', color: '#7b3fe4' },
+  { id: 'match', icon: '🧩', en: 'Match it', ar: 'Match each word with its meaning', color: '#2456d6' },
+  { id: 'meaning', icon: '⚡', en: 'Meaning race', ar: 'Pick the right meaning in 60 seconds', color: '#c2410c' },
+  { id: 'spell', icon: '🎧', en: 'Listen & spell', ar: 'Hear the word and type it', color: '#17924b' },
+  { id: 'scramble', icon: '🔀', en: 'Unscramble', ar: 'Put the letters in order', color: '#7b3fe4' },
 ]
 
 function shuffle(a) {
@@ -46,8 +46,8 @@ export default function Games({ game }) {
     <div className="games">
       <section className="hero small-hero hero-flex">
         <div>
-          <h1>🎮 Games · <span className="ar keep">ألعاب الكلمات</span></h1>
-          <p className="ar">العب واحفظ كلمات المنهج — كل إجابة صح = نقاط ⭐</p>
+          <h1>🎮 Word games</h1>
+          <p className="muted">Play and learn the words of each unit. Every right answer earns ⭐ points.</p>
         </div>
         <div className="points-badge">⭐ {pts}</div>
       </section>
@@ -69,14 +69,14 @@ export default function Games({ game }) {
             <a key={x.id} className="game-card" href={`#/games/${x.id}`} style={{ '--c': x.color, '--i': i }}>
               <span className="game-ic">{x.icon}</span>
               <b>{x.en}</b>
-              <span className="ar keep">{x.ar}</span>
+              <span className="muted small">{x.ar}</span>
             </a>
           ))}
         </div>
       ) : (
         <div className="game">
           <div className="game-switch">
-            <a className="btn sm" href="#/games">◀ كل الألعاب</a>
+            <a className="btn sm" href="#/games">◀ All games</a>
             {GAMES.map((x) => (
               <a key={x.id} href={`#/games/${x.id}`} className={`gs ${x.id === game ? 'on' : ''}`} style={{ '--c': x.color }}>
                 {x.icon} <span className="ar keep">{x.ar.split(' (')[0]}</span>
@@ -129,7 +129,7 @@ function Match({ words, win }) {
 
   return (
     <div className="card">
-      <p className="ar muted">اضغط على الكلمة الإنجليزية ثم على معناها بالعربي</p>
+      <p className="muted">Tap an English word, then tap its Arabic meaning.</p>
       <div className="match">
         <div className="match-col">
           {left.map((w) => (
@@ -162,7 +162,7 @@ function Match({ words, win }) {
       {finished && (
         <div className="game-win pop-in">
           <Confetti n={40} />
-          <h3>🎉 برافو! خلصت في {moves} محاولة · +10 ⭐</h3>
+          <h3>🎉 Well done! You finished in {moves} tries. +10 ⭐</h3>
           <button
             className="btn primary"
             onClick={() => {
@@ -171,7 +171,7 @@ function Match({ words, win }) {
               setRound((r) => r + 1)
             }}
           >
-            جولة جديدة ▶
+            New round ▶
           </button>
         </div>
       )}
@@ -213,8 +213,8 @@ function Meaning({ words, win }) {
   if (state === 'ready')
     return (
       <div className="card center">
-        <p className="ar keep">⏱️ عندك <b>60 ثانية</b> و <b>❤️ 3 قلوب</b>.</p>
-        <p className="ar keep">كل إجابة صح = نقطة ⭐ — كل إجابة غلط = تخسر قلب 💔 — لو خسرت الـ 3 قلوب اللعبة تخلص.</p>
+        <p>⏱️ You have <b>60 seconds</b> and <b>❤️ 3 hearts</b>.</p>
+        <p>Each right answer = 1 ⭐. Each wrong answer loses a heart 💔. Lose all 3 and the game ends.</p>
         <button
           className="btn primary big"
           onClick={() => {
@@ -226,7 +226,7 @@ function Meaning({ words, win }) {
             setState('play')
           }}
         >
-          ▶ ابدأ
+          ▶ Start
         </button>
       </div>
     )
@@ -234,15 +234,15 @@ function Meaning({ words, win }) {
     return (
       <div className="card center game-win pop-in">
         {right >= 10 && wrongList.length === 0 && <Confetti n={50} />}
-        <h3>{why === 'time' ? '⏰ انتهى الوقت!' : '💔 خلصت القلوب!'}</h3>
+        <h3>{why === 'time' ? '⏰ Time is up!' : '💔 No hearts left!'}</h3>
         <div className="score-pair">
-          <span className="ok">✓ صح: {right}</span>
-          <span className="no">✗ غلط: {wrongList.length}</span>
+          <span className="ok">✓ Right: {right}</span>
+          <span className="no">✗ Wrong: {wrongList.length}</span>
           <span>⭐ +{right}</span>
         </div>
         {wrongList.length > 0 && (
           <div className="review-words">
-            <p className="ar keep">راجع الكلمات دي 👇</p>
+            <p>Review these words 👇</p>
             {wrongList.map((w, i) => (
               <div key={i} className="rw">
                 <b>{w.w}</b> = <span className="ar keep">{w.ar}</span> <Speak text={w.w} small />
@@ -250,7 +250,7 @@ function Meaning({ words, win }) {
             ))}
           </div>
         )}
-        <button className="btn primary" onClick={() => setState('ready')}>العب تاني 🔁</button>
+        <button className="btn primary" onClick={() => setState('ready')}>Play again 🔁</button>
       </div>
     )
 
@@ -266,13 +266,15 @@ function Meaning({ words, win }) {
       <div className="race-word pop-in" key={q.w.w + right + wrongList.length}>
         {q.w.w} <Speak text={q.w.w} small />
       </div>
-      <div className="opts">
+      {/* new buttons for every question, so no box stays highlighted from the last tap */}
+      <div className="opts" key={q.w.w + right + wrongList.length}>
         {q.opts.map((o) => (
           <button
             key={o.w}
             className={`opt ar keep ${fb && o.w === q.w.w ? 'right' : ''} ${fb === o.w && o.w !== q.w.w ? 'wrong' : ''}`}
             disabled={!!fb}
-            onClick={() => {
+            onClick={(e) => {
+              e.currentTarget.blur()
               setFb(o.w)
               const ok = o.w === q.w.w
               let newWrong = wrongList
@@ -304,12 +306,12 @@ function RoundEnd({ score, total, label, onAgain }) {
   return (
     <div className="card center game-win pop-in">
       {score >= total * 0.8 && <Confetti n={50} />}
-      <h3>🏁 خلصت الجولة!</h3>
+      <h3>🏁 Round finished!</h3>
       <div className="score-pair">
         <span className="ok">✓ {score} / {total}</span>
         <span>{label}</span>
       </div>
-      <button className="btn primary" onClick={onAgain}>جولة جديدة (10 كلمات) 🔁</button>
+      <button className="btn primary" onClick={onAgain}>New round (10 words) 🔁</button>
     </div>
   )
 }
@@ -365,11 +367,11 @@ function Spell({ words, win }) {
   return (
     <div className="card center spell">
       <div className="round-info">
-        <span className="ar keep">كلمة <b>{k + 1}</b> من <b>{set.length}</b></span>
+        <span>Word <b>{k + 1}</b> of <b>{set.length}</b></span>
         <div className="pbar"><div style={{ width: ((k + (res ? 1 : 0)) / set.length) * 100 + '%' }} /></div>
         <span className="race-score">✓ {score}</span>
       </div>
-      <p className="ar keep muted small">اسمع الكلمة 🔊 واكتبها بالإنجليزي — المعنى مكتوب تحت لو احتجته</p>
+      <p className="muted small">Listen 🔊 and type the word in English. The meaning is below if you need it.</p>
       <button className="big-speak" onClick={() => say(w.w)} title="Listen">🔊</button>
       <p className="ar keep big-ar">{w.ar}</p>
       <div className="letters-hint">
@@ -397,14 +399,14 @@ function Spell({ words, win }) {
         <div className="row-btns center">
           {!res && (
             <button type="button" className="btn" onClick={() => setHints((h) => Math.min(w.w.length, h + 1))}>
-              💡 حرف كمان
+              💡 One more letter
             </button>
           )}
-          <button className="btn primary" type="submit">{res ? (k + 1 >= set.length ? 'النتيجة 🏁' : 'التالي ▶') : 'تحقق ✓'}</button>
+          <button className="btn primary" type="submit">{res ? (k + 1 >= set.length ? 'Result 🏁' : 'Next ▶') : 'Check ✓'}</button>
         </div>
       </form>
-      {res === 'ok' && <p className="feedback ok pop-in">✓ برافو! +3 ⭐</p>}
-      {res === 'no' && <p className="feedback no pop-in">✗ الصح: <b>{w.w}</b></p>}
+      {res === 'ok' && <p className="feedback ok pop-in">✓ Well done! +3 ⭐</p>}
+      {res === 'no' && <p className="feedback no pop-in">✗ The answer: <b>{w.w}</b></p>}
     </div>
   )
 }
@@ -467,7 +469,7 @@ function Scramble({ words, win }) {
   return (
     <div className="card center">
       <div className="round-info">
-        <span className="ar keep">كلمة <b>{k + 1}</b> من <b>{set.length}</b></span>
+        <span>Word <b>{k + 1}</b> of <b>{set.length}</b></span>
         <div className="pbar"><div style={{ width: (k / set.length) * 100 + '%' }} /></div>
         <span className="race-score">✓ {score}</span>
       </div>
@@ -487,8 +489,8 @@ function Scramble({ words, win }) {
         ))}
       </div>
       <div className="row-btns center">
-        <button className="btn" onClick={() => setUsed(used.slice(0, -1))} disabled={ok || !used.length}>⌫ امسح آخر حرف</button>
-        <button className="btn" onClick={() => setUsed([])} disabled={ok || !used.length}>↺ امسح الكل</button>
+        <button className="btn" onClick={() => setUsed(used.slice(0, -1))} disabled={ok || !used.length}>⌫ Delete last letter</button>
+        <button className="btn" onClick={() => setUsed([])} disabled={ok || !used.length}>↺ Clear all</button>
         {!ok && (
           <button
             className="btn"
@@ -505,14 +507,14 @@ function Scramble({ words, win }) {
               setUsed(order)
             }}
           >
-            👀 الإجابة
+            👀 Show answer
           </button>
         )}
-        {ok && <button className="btn primary" onClick={next}>{k + 1 >= set.length ? 'النتيجة 🏁' : 'التالي ▶'}</button>}
+        {ok && <button className="btn primary" onClick={next}>{k + 1 >= set.length ? 'Result 🏁' : 'Next ▶'}</button>}
       </div>
-      {ok && !skipped && <p className="feedback ok pop-in">✓ {s.w.w} — برافو! +4 ⭐</p>}
-      {ok && skipped && <p className="feedback no pop-in ar keep">الكلمة: <b dir="ltr">{s.w.w}</b> — حاول تحفظها 👍</p>}
-      {full && !ok && <p className="feedback no ar keep">جرّب ترتيب تاني 🤔 — استخدم ⌫ لمسح آخر حرف</p>}
+      {ok && !skipped && <p className="feedback ok pop-in">✓ {s.w.w} — well done! +4 ⭐</p>}
+      {ok && skipped && <p className="feedback no pop-in">The word is <b>{s.w.w}</b>. Try to remember it 👍</p>}
+      {full && !ok && <p className="feedback no">Try another order 🤔 Use ⌫ to delete the last letter.</p>}
     </div>
   )
 }

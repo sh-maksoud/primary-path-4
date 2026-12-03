@@ -6,6 +6,7 @@ import GrammarIndex from './components/GrammarIndex.jsx'
 import FinalExam from './components/FinalExam.jsx'
 import Games from './components/Games.jsx'
 import MyWords from './components/MyWords.jsx'
+import UnitsIndex from './components/UnitsIndex.jsx'
 import TapTranslate from './components/TapTranslate.jsx'
 import ScrollButtons from './components/ScrollButtons.jsx'
 import { getRate, setRate, stop, isSpeaking, RATES, getVoiceOptions, getVoiceId, setVoiceId, subscribe, toggle as speakText } from './speech.js'
@@ -60,11 +61,12 @@ function usePref(key, def) {
 export const STORY_URL = 'https://pygmalion-lemon.vercel.app/'
 
 const NAV = [
-  { id: '', icon: '🏠', en: 'Home', ar: 'الرئيسية' },
-  { id: 'grammar', icon: '🧩', en: 'Grammar', ar: 'القواعد' },
-  { id: 'games', icon: '🎮', en: 'Games', ar: 'ألعاب' },
-  { id: 'words', icon: '⭐', en: 'Saved words', ar: 'كلماتي' },
-  { id: 'exam', icon: '🏆', en: 'Final Test', ar: 'اختبار شامل' },
+  { id: '', icon: '🏠', en: 'Home', short: 'Home' },
+  { id: 'units', icon: '📚', en: 'Units', short: 'Units' },
+  { id: 'grammar', icon: '🧩', en: 'Grammar', short: 'Grammar' },
+  { id: 'games', icon: '🎮', en: 'Games', short: 'Games' },
+  { id: 'words', icon: '⭐', en: 'Saved words', short: 'Words' },
+  { id: 'exam', icon: '🏆', en: 'Final Test', short: 'Test' },
 ]
 
 export default function App() {
@@ -172,45 +174,37 @@ export default function App() {
   else if (route[0] === 'exam') page = <FinalExam />
   else if (route[0] === 'games') page = <Games game={route[1]} />
   else if (route[0] === 'words') page = <MyWords />
+  else if (route[0] === 'units') page = <UnitsIndex />
   else page = <Home />
 
-  const active = (id) => (route[0] || '') === id || (id === '' && route[0] === 'unit')
+  const active = (id) => (route[0] || '') === id || (id === 'units' && route[0] === 'unit')
+  // a menu link always opens its page at the top (and tapping the page you are on scrolls up)
+  const navClick = (id) => {
+    const h = '#/' + id
+    savePos(h, 0)
+    if ((window.location.hash || '#/') === h || (id === '' && !window.location.hash)) window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
 
   return (
     <div className="app">
       <header className="topbar" ref={barRef}>
-        <a className="brand" href="#/">
+        <a className="brand" href="#/" onClick={() => navClick('')}>
           <img className="brand-logo-img" src="./logo.svg" alt="" width="40" height="40" />
           <span className="brand-text">
             <strong>Primary Path 4</strong>
-            <small className="ar keep">دليل المذاكرة</small>
+            <small>Cambridge</small>
           </span>
         </a>
         <nav className="topnav">
           {NAV.map((n) => (
-            <a key={n.id} href={'#/' + n.id} className={active(n.id) ? 'active' : ''}>
+            <a key={n.id} href={'#/' + n.id} className={active(n.id) ? 'active' : ''} onClick={() => navClick(n.id)}>
               {n.en}
             </a>
           ))}
-          <a href={STORY_URL} target="_blank" rel="noopener" className="story-link" title="Pygmalion – موقع القصة">
+          <a href={STORY_URL} target="_blank" rel="noopener" className="story-link" title="Pygmalion – the story website">
             Story ↗
           </a>
         </nav>
-        {route[0] !== 'unit' && (
-        <select
-          className="unit-select"
-          value={route[0] === 'unit' ? route[1] : ''}
-          onChange={(e) => e.target.value && go('unit/' + e.target.value + (route[0] === 'unit' && route[2] ? '/' + route[2] : ''))}
-          aria-label="Choose a unit"
-        >
-          <option value="">📚 الوحدات</option>
-          {units.map((u) => (
-            <option key={u.id} value={u.id}>
-              {u.emoji} Unit {u.id}
-            </option>
-          ))}
-        </select>
-        )}
         <button
           className={`settings-btn ${menu ? 'on' : ''}`}
           onClick={() => setMenu((m) => !m)}
@@ -218,7 +212,7 @@ export default function App() {
           aria-label="Settings"
         >
           <span aria-hidden="true">⚙️</span>
-          <span className="settings-lbl ar keep">الإعدادات</span>
+          <span className="settings-lbl">Settings</span>
         </button>
 
       </header>
@@ -227,26 +221,25 @@ export default function App() {
             <div className="sheet-backdrop" onClick={() => setMenu(false)} />
             <div className="settings-sheet" role="dialog" aria-label="Settings">
               <div className="sheet-head">
-                <b className="ar keep">الإعدادات</b>
+                <b>Settings</b>
                 <button className="tt-x" onClick={() => setMenu(false)} aria-label="Close">✕</button>
               </div>
 
               <div className="set-block">
-                <div className="set-label ar keep">🔊 سرعة الصوت</div>
+                <div className="set-label">🔊 Reading speed</div>
                 <div className="seg wide" role="group" aria-label="Audio speed">
                   {RATES.map((r) => (
                     <button key={r.v} className={rate === r.v ? 'on' : ''} onClick={() => changeRate(r.v)}>
                       {r.en}
-                      <small className="ar keep">{r.ar}</small>
                     </button>
                   ))}
                 </div>
               </div>
 
               <div className="set-block">
-                <div className="set-label ar keep">🎙️ الصوت</div>
+                <div className="set-label">🎙️ Voice</div>
                 <div className="voice-list">
-                  {voices.length === 0 && <p className="muted small ar keep">الأصوات بتتحمّل… لو مظهرتش استخدم Chrome أو Edge.</p>}
+                  {voices.length === 0 && <p className="muted small">Loading voices… If none appear, use Chrome or Edge.</p>}
                   {voices.map((v) => (
                     <button
                       key={v.id}
@@ -258,7 +251,6 @@ export default function App() {
                       }}
                     >
                       <span>{v.label}</span>
-                      <small className="ar keep">{v.ar}</small>
                     </button>
                   ))}
                 </div>
@@ -266,17 +258,17 @@ export default function App() {
 
               <div className="set-block toggles">
                 <label className="switch-row">
-                  <span className="ar keep">👆 ترجمة الكلمة عند الضغط عليها</span>
+                  <span>👆 Tap a word to translate it</span>
                   <input type="checkbox" checked={tap} onChange={() => setTap((x) => !x)} />
                   <i className="switch" />
                 </label>
                 <label className="switch-row">
-                  <span className="ar keep">🇪🇬 إظهار الترجمة العربية</span>
+                  <span>🇪🇬 Show Arabic translations</span>
                   <input type="checkbox" checked={showAr} onChange={() => setShowAr((x) => !x)} />
                   <i className="switch" />
                 </label>
                 <label className="switch-row">
-                  <span className="ar keep">🌙 الوضع الليلي</span>
+                  <span>🌙 Dark mode</span>
                   <input type="checkbox" checked={dark} onChange={() => setDark((x) => !x)} />
                   <i className="switch" />
                 </label>
@@ -287,7 +279,7 @@ export default function App() {
 
       {hint && tap && (
         <div className="tap-hint pop-in">
-          <span className="ar keep">💡 اضغط على أي كلمة إنجليزية في الموقع تظهر لك ترجمتها ونطقها.</span>
+          <span>💡 Tap any English word to see its meaning and hear it.</span>
           <button
             className="btn sm"
             onClick={() => {
@@ -299,7 +291,7 @@ export default function App() {
               }
             }}
           >
-            فهمت 👍
+            Got it 👍
           </button>
         </div>
       )}
@@ -314,9 +306,9 @@ export default function App() {
 
       <nav className="bottomnav">
         {NAV.map((n) => (
-          <a key={n.id} href={'#/' + n.id} className={active(n.id) ? 'active' : ''}>
+          <a key={n.id} href={'#/' + n.id} className={active(n.id) ? 'active' : ''} onClick={() => navClick(n.id)}>
             <span className="bn-ic">{n.icon}</span>
-            <span className="bn-t ar keep">{n.ar}</span>
+            <span className="bn-t">{n.short}</span>
           </a>
         ))}
       </nav>
