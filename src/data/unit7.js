@@ -330,9 +330,9 @@ export default {
       titleAr: "اختر before أو after أو when أو as.",
       items: [
         ["Wash your hands ______ you eat.", "before"],
-        ["______ the rain stopped, we went out to play.", "After"],
-        ["______ the river flooded, the farmers moved to higher land.", "When"],
-        ["______ I was walking by the canal, I saw a fish jump.", "As"],
+        ["Dry your hands ______ you wash them.", "after"],
+        ["______ the river flooded, the water covered the fields.", "When"],
+        ["______ I was walking by the canal, I saw a fish jump. (= while)", "As"],
         ["Boil the water ______ you drink it.", "before"],
       ],
     },

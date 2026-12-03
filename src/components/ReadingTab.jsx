@@ -1,6 +1,7 @@
 import Speak from './Speak.jsx'
 import Reveal from './Reveal.jsx'
 import SubTabs from './SubTabs.jsx'
+import ReadAlong from './ReadAlong.jsx'
 
 export default function ReadingTab({ unit }) {
   return (
@@ -46,8 +47,7 @@ function OneReading({ r }) {
 
           <h4>What is it about?</h4>
           <div className="para">
-            <p>{r.summary}</p>
-            <Speak text={r.summary} label="Listen" />
+            <ReadAlong text={r.summary} />
           </div>
           <p className="ar">{r.summaryAr}</p>
 

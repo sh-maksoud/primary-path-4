@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { exams } from '../data/exams.js'
+import ReadAlong from './ReadAlong.jsx'
 import Reveal, { revealAll, resetRevealAll } from './Reveal.jsx'
 import Speak from './Speak.jsx'
 
@@ -117,8 +118,7 @@ export default function ExamTab({ unit }) {
         <h3>F. Read and answer</h3>
         <h4>{ex.passage.title}</h4>
         <div className="passage">
-          <p>{ex.passage.text}</p>
-          <Speak text={ex.passage.text} label="Listen" />
+          <ReadAlong text={ex.passage.text} />
         </div>
         <h4>Choose the correct answer:</h4>
         <ol className="qa">

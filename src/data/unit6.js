@@ -329,7 +329,7 @@ export default {
       titleAr: "أكمل بالضمير المناسب.",
       items: [
         ["I'm hungry. I want ______ to eat. (something / anything)", "something"],
-        ["Is there ______ in the kitchen? I heard a noise. (someone / anyone)", "anyone"],
+        ["Is there ______ in the kitchen? (someone / anyone)", "anyone"],
         ["I looked ______ but I couldn't find my keys. (everywhere / anywhere)", "everywhere"],
         ["The fridge is empty. There's ______ in it. (nothing / anything)", "nothing"],
         ["______ in my class loves pizza. (Everyone / Anyone)", "Everyone"],
@@ -355,7 +355,7 @@ export default {
       titleAr: "رتّب الصفات.",
       items: [
         ["a (wooden / old / big) box", "a big old wooden box"],
-        ["(yellow / fresh / small) lemons", "fresh small yellow lemons"],
+        ["(yellow / delicious / small) lemons", "delicious small yellow lemons"],
         ["a (delicious / French / chocolate) cake", "a delicious French chocolate cake"],
       ],
     },

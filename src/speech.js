@@ -155,3 +155,58 @@ if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
   // some browsers load voices asynchronously
   window.speechSynthesis.onvoiceschanged = () => notify()
 }
+
+// Read a list of sentences one after another. onIndex(i) is called with the sentence being read,
+// and with -1 when reading stops or ends. Any other audio (or tapping again) stops it.
+let seqStop = null
+export function readAlong(id, sentences, onIndex) {
+  if (!('speechSynthesis' in window)) {
+    alert('Sorry, this browser does not support audio. Please use Chrome or Edge.')
+    return
+  }
+  if (currentId === id) {
+    stop()
+    return
+  }
+  window.speechSynthesis.cancel()
+  if (seqStop) seqStop()
+  let i = 0
+  let alive = true
+  const unsub = subscribe((cur) => {
+    if (cur !== id) finish()
+  })
+  function finish() {
+    if (!alive) return
+    alive = false
+    unsub()
+    seqStop = null
+    onIndex(-1)
+  }
+  seqStop = finish
+  const v = pickVoice()
+  const next = () => {
+    if (!alive) return
+    if (i >= sentences.length) {
+      currentId = null
+      notify()
+      return
+    }
+    onIndex(i)
+    const u = new SpeechSynthesisUtterance(sentences[i])
+    if (v) u.voice = v
+    u.lang = v ? v.lang : 'en-US'
+    u.rate = rate
+    u.onend = () => {
+      if (!alive || currentId !== id) return
+      i += 1
+      next()
+    }
+    u.onerror = () => {
+      if (currentId === id) stop()
+    }
+    window.speechSynthesis.speak(u)
+  }
+  currentId = id
+  notify()
+  next()
+}
