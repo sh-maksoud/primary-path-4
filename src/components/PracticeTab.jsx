@@ -7,7 +7,7 @@ export default function PracticeTab({ unit }) {
   return (
     <div>
       <div className="toolbar">
-        <p className="ar muted">
+        <p className="muted">
           Answer each exercise in your notebook first, then tap “Show answer” to check yourself.
         </p>
         <button

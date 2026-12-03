@@ -121,22 +121,40 @@ export default function BookTab({ book, unit, sections, title, titleAr, focus })
   }
   const shortTitle = (t) => t.replace(/^(Grammar|Vocabulary|Reading|Writing|Spelling Patterns)\s*[–-]\s*/i, '')
 
+  // the unit's grammar rules (explained) are in the same list, after the lessons
+  const grammarRules = unit.grammar || []
+  const [gram, setGram] = useState(null)
+  const showGrammar = (k) => {
+    setGram(k)
+    setOne('g' + k)
+    setTimeout(() => document.getElementById('book-grammar')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80)
+  }
+  const pick = (v) => {
+    if (v.startsWith('g')) return showGrammar(Number(v.slice(1)))
+    setGram(null)
+    pickOne(v)
+  }
+
   const picker = (
     <label className="ub-field grow lesson-pick">
       <span className="ub-lbl">Lesson</span>
-      <select className="section-select" value={one} onChange={(e) => pickOne(e.target.value)} aria-label="Choose a lesson">
+      <select className="section-select" value={one} onChange={(e) => pick(e.target.value)} aria-label="Choose a lesson">
         <option value="">📚 All lessons</option>
-        {kindsHere.map((k) => (
-          <optgroup key={k.id} label={k.short}>
-            {lessons.map((l, i) =>
-              kindOf(l.title) === k.id ? (
-                <option key={i} value={String(i)}>
-                  {i + 1}. {shortTitle(l.title)}
-                </option>
-              ) : null
-            )}
-          </optgroup>
+        {lessons.map((l, i) => (
+          <option key={i} value={String(i)}>
+            {i + 1}. {shortTitle(l.title)}
+            {kindOf(l.title) === 'grammar' ? ' (Grammar)' : ''}
+          </option>
         ))}
+        {grammarRules.length > 0 && (
+          <optgroup label={`📘 Unit ${unit.id} grammar explained`}>
+            {grammarRules.map((g, k) => (
+              <option key={'g' + k} value={'g' + k}>
+                Grammar {k + 1}: {g.title}
+              </option>
+            ))}
+          </optgroup>
+        )}
       </select>
     </label>
   )
@@ -179,6 +197,16 @@ export default function BookTab({ book, unit, sections, title, titleAr, focus })
         {msg && <p className="small no-msg">{msg}</p>}
       </section>
 
+      {gram !== null && grammarRules[gram] && (
+        <div id="book-grammar" className="book-grammar page-in">
+          <div className="bg-bar">
+            <b>📘 Unit {unit.id} · Grammar {gram + 1}</b>
+            <button className="btn sm" onClick={() => { setGram(null); setOne('') }}>✕ Close</button>
+          </div>
+          <GrammarBlock g={grammarRules[gram]} n={gram + 1} unitLabel={`Unit ${unit.id} · Grammar ${gram + 1}`} />
+        </div>
+      )}
+
       <div className="lessons">
         {lessons.map((l, i) => {
           const isOpen = open.includes(i)
@@ -198,7 +226,7 @@ export default function BookTab({ book, unit, sections, title, titleAr, focus })
               </button>
               {isOpen && (
                 <div className="lesson-body page-in">
-                  <LessonHelp title={l.title} unit={unit} />
+                  <LessonHelp title={l.title} unit={unit} onRule={showGrammar} />
                   {l.items.map(({ s, pg: p }, j) => (
                     <Section key={j} s={s} num={`${j + 1}. `} pg={p} pword={PAGE_WORD[book]} />
                   ))}
@@ -219,17 +247,32 @@ export default function BookTab({ book, unit, sections, title, titleAr, focus })
 /* ---------- lesson explanation ---------- */
 const POS = { n: 'اسم', v: 'فعل', adj: 'صفة', adv: 'ظرف', phrase: 'عبارة', 'v/n': 'فعل / اسم', prep: 'حرف جر' }
 
-function LessonHelp({ title, unit }) {
+function LessonHelp({ title, unit, onRule }) {
   const h = lessonHelp(title, unit.id)
   const [show, setShow] = useState(false)
-  const rule = h.grammar.length > 0 || h.extra.some((k) => k !== 'tests')
+  // grammar rules of this unit → open them from the lesson list (button below)
+  const rules = h.grammar
+    .map(({ g, unit: uid }) => ({ g, uid, k: String(uid) === String(unit.id) ? (unit.grammar || []).findIndex((x) => x.title === g.title) : -1 }))
+  const rule = h.extra.some((k) => k !== 'tests')
   const words = h.vocab && h.vocab.length > 0
   const parts = []
   if (rule) parts.push('📘 The rule explained')
   if (words) parts.push('🔤 The words & how to answer')
   if (h.spelling) parts.push('🗣️ Sounds & spelling')
   if (h.extra.includes('tests') && !rule) parts.push('📝 How to answer the exam')
+  const ruleBtns = rules.length > 0 && (
+    <div className="rule-links">
+      {rules.map(({ g, uid, k }) =>
+        k >= 0 ? (
+          <button key={g.title} className="next-step" onClick={() => onRule(k)}>📘 Read the rule: {g.title} ▶</button>
+        ) : (
+          <a key={g.title} className="next-step" href={`#/unit/${uid}/grammar`}>📘 Read the rule (Unit {uid}): {g.title} ▶</a>
+        )
+      )}
+    </div>
+  )
   if (!parts.length) {
+    if (ruleBtns) return ruleBtns
     return h.link ? (
       <a className="next-step" href={`#/unit/${unit.id}/${h.link.tab}`}>
         📖 {h.link.en} ▶
@@ -238,6 +281,7 @@ function LessonHelp({ title, unit }) {
   }
   return (
     <div className="lesson-help">
+      {ruleBtns}
       <button className="help-btn" onClick={() => setShow(!show)}>
         <span>{show ? 'Close' : parts.join(' + ')}</span> <span>{show ? '▲' : '▼'}</span>
       </button>
@@ -248,19 +292,19 @@ function LessonHelp({ title, unit }) {
             return (
               <div key={k} className="card notes-card">
                 <h3>📌 {x.title}</h3>
-                <ul className="ar">
+                <ul className="ar keep">
                   {x.lines.map((ln, j) => (
                     <li key={j}>{ln}</li>
                   ))}
                 </ul>
-                {x.tip && <p className="tricks ar">{x.tip}</p>}
+                {x.tip && <p className="tricks ar keep">{x.tip}</p>}
               </div>
             )
           })}
           {words && (
             <div className="card notes-card">
               <h3>📌 How to answer word questions (choose / complete)</h3>
-              <ol className="ar">
+              <ol className="ar keep">
                 <li>اقرأ الجملة كلها الأول، وحاول تفهم معناها بالعربي قبل ما تبص على الاختيارات.</li>
                 <li>
                   حدّد نوع الكلمة الناقصة من مكانها: بعد <b dir="ltr">a / an / the / my</b> ← اسم. بعد{' '}
@@ -273,7 +317,8 @@ function LessonHelp({ title, unit }) {
               {unit.tips && unit.tips.length > 0 && (
                 <>
                   <h4>💡 Tips for words that look alike</h4>
-                  <ul className="ar">
+                  <p className="muted small">How to tell this unit's similar words apart.</p>
+                  <ul className="ar keep">
                     {unit.tips.map((t, i) => (
                       <li key={i}>{t}</li>
                     ))}
@@ -309,13 +354,13 @@ function LessonHelp({ title, unit }) {
           {h.spelling && (
             <div className="card notes-card">
               <h3>🗣️ {h.spelling.title}</h3>
-              <ul className="ar">
+              <ul className="ar keep">
                 {(h.spelling.explain || []).map((t, i) => (
                   <li key={i}>{t}</li>
                 ))}
               </ul>
               {h.spelling.tricks && (
-                <ul className="ar tricks">
+                <ul className="ar keep tricks">
                   {h.spelling.tricks.map((t, i) => (
                     <li key={i}>{t}</li>
                   ))}
@@ -330,7 +375,7 @@ function LessonHelp({ title, unit }) {
                 {h.spelling.groups.map((g) => (
                   <div key={g.pattern || g.title} className="ws-group">
                     <div className="ws-pattern">{g.pattern || g.title}</div>
-                    {g.note && <div className="muted small ar">{g.note}</div>}
+                    {g.note && <div className="muted small ar keep">{g.note}</div>}
                     <div className="ws-words">
                       {g.words.map((w) => (
                         <div key={w.w} className="ws-word">
@@ -343,9 +388,6 @@ function LessonHelp({ title, unit }) {
               </div>
             </div>
           )}
-          {h.grammar.map(({ g, unit: uid }) => (
-            <GrammarBlock key={g.title} g={g} unitLabel={`Grammar · Unit ${uid}`} />
-          ))}
           {h.link && (
             <a className="next-step" href={`#/unit/${unit.id}/${h.link.tab}`}>
               📖 {h.link.en} ▶

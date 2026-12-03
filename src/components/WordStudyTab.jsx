@@ -30,7 +30,7 @@ export default function WordStudyTab({ unit }) {
       {ws.tricks && (
         <div className="tricks">
           <h4>💡 Tricks</h4>
-          <ul className="ar">
+          <ul className="ar keep">
             {ws.tricks.map((t, i) => (
               <li key={i}>{t}</li>
             ))}

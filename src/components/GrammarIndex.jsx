@@ -26,13 +26,29 @@ export default function GrammarIndex() {
         <h1>🧩 All Grammar</h1>
         <p className="muted">Pick a rule to read it explained with examples, tricks and common mistakes.</p>
       </section>
-      <div className="g-index">
-        {all.map(({ g, u }, k) => (
-          <button key={k} className={`g-item ${sel === k ? 'on' : ''}`} style={{ '--c': u.color }} onClick={() => goTo(k)}>
-            <span className="pill">Unit {u.id}</span>
-            <strong>{g.title}</strong>
-            <span className="ar small">{g.titleAr}</span>
-          </button>
+      {/* one card per unit, with that unit's rules inside */}
+      <div className="g-units">
+        {units.map((u) => (
+          <section key={u.id} className="g-unit" style={{ '--c': u.color }}>
+            <h3 className="g-unit-h">
+              <span aria-hidden="true">{u.emoji}</span> Unit {u.id}
+              <small>{u.title}</small>
+            </h3>
+            <div className="g-unit-list">
+              {all.map(({ g, u: uu, i }, k) =>
+                uu.id === u.id ? (
+                  <button key={k} className={`g-rule ${sel === k ? 'on' : ''}`} onClick={() => goTo(k)}>
+                    <span className="g-rule-n">{i + 1}</span>
+                    <span className="g-rule-t">
+                      <b>{g.title}</b>
+                      <span className="ar small">{g.titleAr}</span>
+                    </span>
+                    <span className="g-rule-go" aria-hidden="true">▶</span>
+                  </button>
+                ) : null
+              )}
+            </div>
+          </section>
         ))}
       </div>
       {sel !== null && (

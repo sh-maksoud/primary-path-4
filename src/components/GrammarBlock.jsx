@@ -20,7 +20,7 @@ export default function GrammarBlock({ g, n, unitLabel }) {
       </div>
 
 
-      <nav className="g-toc ar">
+      <nav className="g-toc">
         <a href="#" onClick={jump('explain')}>Explanation</a>
         <a href="#" onClick={jump('form')}>Form</a>
         <a href="#" onClick={jump('examples')}>Examples</a>
@@ -31,7 +31,7 @@ export default function GrammarBlock({ g, n, unitLabel }) {
 
       <div data-anchor="explain" className="anchor" />
       {g.intro && (
-        <div className="ar explain">
+        <div className="ar keep explain">
           {g.intro.map((p, i) => (
             <p key={i}>{p}</p>
           ))}
@@ -57,7 +57,7 @@ export default function GrammarBlock({ g, n, unitLabel }) {
           <ol className="uses">
             {g.uses.map((u, i) => (
               <li key={i}>
-                <p className="ar">{u.ar}</p>
+                <p className="ar keep">{u.ar}</p>
                 {u.en && (
                   <p className="en-ex">
                     {u.en} <Speak text={u.en} small />
@@ -85,7 +85,7 @@ export default function GrammarBlock({ g, n, unitLabel }) {
       {g.notes && (
         <div className="notes">
           <h4>📝 Important notes</h4>
-          <ul className="ar">
+          <ul className="ar keep">
             {g.notes.map((t, i) => (
               <li key={i}>{t}</li>
             ))}
@@ -97,7 +97,7 @@ export default function GrammarBlock({ g, n, unitLabel }) {
       {g.steps && (
         <div className="steps-box">
           <h4>🪜 How to answer an exam question</h4>
-          <ol className="ar">
+          <ol className="ar keep">
             {g.steps.map((t, i) => (
               <li key={i}>{t}</li>
             ))}
@@ -108,7 +108,7 @@ export default function GrammarBlock({ g, n, unitLabel }) {
       {g.tricks && (
         <div className="tricks">
           <h4>💡 Tricks</h4>
-          <ul className="ar">
+          <ul className="ar keep">
             {g.tricks.map((t, i) => (
               <li key={i}>{t}</li>
             ))}
@@ -119,7 +119,7 @@ export default function GrammarBlock({ g, n, unitLabel }) {
       {g.exam && (
         <div className="exam-tips">
           <h4>🎯 Exam tips</h4>
-          <ul className="ar">
+          <ul className="ar keep">
             {g.exam.map((t, i) => (
               <li key={i}>{t}</li>
             ))}
@@ -135,7 +135,7 @@ export default function GrammarBlock({ g, n, unitLabel }) {
             <div key={i} className="mistake">
               <div className="wrong">✗ {m.wrong}</div>
               <div className="right">✓ {m.right}</div>
-              <div className="ar small">{m.why}</div>
+              <div className="ar keep small">{m.why}</div>
             </div>
           ))}
         </div>

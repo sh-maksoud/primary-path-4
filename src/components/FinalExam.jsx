@@ -234,7 +234,7 @@ function Runner({ questions, mode, timer, onFinish, onRetry, onNew, onExit }) {
           <div className="stars">{[1, 2, 3].map((n) => <span key={n} className={n <= stars ? 'st on' : 'st'} style={{ '--d': n * 200 + 'ms' }}>★</span>)}</div>
           <h2>{correct} / {questions.length} · {pct}%</h2>
           <div className="pbar"><div style={{ width: pct + '%' }} /></div>
-          <p className="ar">
+          <p>
             {pct >= 90 ? 'Excellent! You are ready for the exam 🌟' : pct >= 70 ? 'Very good! Review the wrong answers below 👇' : 'Keep going! Review your mistakes and try again 💪'}
           </p>
           <div className="row-btns center">

@@ -15,7 +15,7 @@ export default function ExamTab({ unit }) {
     <div>
       <section className="card exam-intro">
         <h2>📋 Exam Practice</h2>
-        <p className="ar">
+        <p className="muted">
           Questions in the style of the books and exams: multiple choice, complete, correct the mistake, rewrite, dialogue and reading — all with model answers.
         </p>
         <button

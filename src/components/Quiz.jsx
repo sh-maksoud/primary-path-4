@@ -88,7 +88,7 @@ export default function Quiz({ questions, storeKey }) {
           <h2>
             Your score: {correct} / {qs.length} ({pct}%)
           </h2>
-          <p className="ar">
+          <p>
             {pct >= 90 ? 'Excellent! You are ready for the exam 🌟' : pct >= 70 ? 'Very good! Check the wrong answers and try again 👍' : 'Review the grammar and words, then try again 💪'}
           </p>
         </div>
