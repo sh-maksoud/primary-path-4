@@ -365,7 +365,7 @@ export default {
     ["Have you ______ made origami?", ["never", "ever", "yet", "just"], 1, "السؤال ← ever."],
     ["I have ______ been on a plane.", ["ever", "never", "yet", "not"], 1, ""],
     ["She has never ______ a vlog.", ["make", "made", "making", "makes"], 1, "V3 ← made."],
-    ["Have you finished ______?", ["already", "just", "yet", "never"], 2, "yet في آخر السؤال."],
+    ["Have you finished ______? – No, not yet.", ["already", "just", "yet", "never"], 2, "yet في آخر السؤال."],
     ["We've ______ moved here. (a few days ago)", ["just", "yet", "ever", "never"], 0, ""],
     ["I haven't watched it ______.", ["already", "just", "yet", "ever"], 2, "النفي ← yet."],
     ["They have ______ eaten lunch. They aren't hungry.", ["yet", "already", "ever", "never"], 1, ""],

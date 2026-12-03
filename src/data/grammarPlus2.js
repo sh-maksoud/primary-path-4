@@ -193,7 +193,7 @@ export default {
       mcq: [
         ["Look both ways ______ you cross the road.", ["after", "before", "as", "since"], 1, ""],
         ["I'll phone you when I ______ home.", ["will get", "get", "got", "getting"], 1, ""],
-        ["______ eating dinner, I did my homework.", ["After", "When", "As", "Since"], 0, ""],
+        ["______ eating a big dinner, I felt very full.", ["After", "When", "As", "Since"], 0, ""],
         ["______ the teacher came in, everyone stood up.", ["Before", "When", "Yet", "Since"], 1, ""],
         ["She took a shower ______ she went to bed.", ["before", "after", "as", "yet"], 0, ""],
         ["After she ______ the letter, she sent it.", ["write", "wrote", "will write", "writing"], 1, ""],

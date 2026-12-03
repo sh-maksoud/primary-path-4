@@ -5,20 +5,21 @@
    ===================================================================== */
 
 :root {
-  --bg: #f4f6fb;
-  --grid: rgba(61, 75, 214, 0.055);
-  --ink: #1e2347;
-  --muted: #636a8c;
+  /* light: clean sky blue */
+  --bg: #f4f8ff;
+  --grid: transparent;
+  --ink: #14213d;
+  --muted: #5b6785;
   --card: #ffffff;
-  --line: #e1e4f0;
-  --soft: #eef1fa;
-  --soft2: #f7f8fc;
-  --brand: #3d4bd6;
+  --line: #dfe7f5;
+  --soft: #eaf1fd;
+  --soft2: #f6f9ff;
+  --brand: #2563eb;
   --brand-ink: #ffffff;
-  --hi: #ffd84d;
-  --hi-soft: #fff4c7;
+  --hi: #ffd24d;
+  --hi-soft: #fff3c4;
   --hi-ink: #6b5200;
-  --margin: #f08a8a;
+  --margin: transparent;
   --ok: #12935a;
   --ok-soft: #e3f6ec;
   --no: #d93c47;
